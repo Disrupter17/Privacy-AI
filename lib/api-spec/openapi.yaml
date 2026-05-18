@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: history
+    description: Saved tool result history
 paths:
   /healthz:
     get:
@@ -24,6 +26,67 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /history:
+    get:
+      operationId: listHistory
+      tags: [history]
+      summary: List saved results
+      description: Returns all saved tool results for the authenticated user
+      responses:
+        "200":
+          description: List of saved results
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/HistoryItem"
+        "401":
+          description: Unauthorized
+    post:
+      operationId: saveHistory
+      tags: [history]
+      summary: Save a tool result
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/HistoryInput"
+      responses:
+        "201":
+          description: Saved successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HistoryItem"
+        "401":
+          description: Unauthorized
+
+  /history/{id}:
+    delete:
+      operationId: deleteHistory
+      tags: [history]
+      summary: Delete a saved result
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+        "401":
+          description: Unauthorized
+        "404":
+          description: Not found
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +97,43 @@ components:
       required:
         - status
 
+    HistoryItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        userId:
+          type: string
+        tool:
+          type: string
+        title:
+          type: string
+        summary:
+          type: ["string", "null"]
+        result:
+          type: string
+        createdAt:
+          type: string
+      required:
+        - id
+        - userId
+        - tool
+        - title
+        - result
+        - createdAt
+
+    HistoryInput:
+      type: object
+      properties:
+        tool:
+          type: string
+        title:
+          type: string
+        summary:
+          type: ["string", "null"]
+        result:
+          type: string
+      required:
+        - tool
+        - title
+        - result

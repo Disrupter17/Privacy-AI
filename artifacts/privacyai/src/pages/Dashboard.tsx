@@ -1,11 +1,13 @@
 import React, { useState } from "react";
 import { Link } from "wouter";
 import { useClerk, useUser } from "@clerk/react";
+import { useQueryClient } from "@tanstack/react-query";
+import { useListHistory, useSaveHistory, useDeleteHistory, getListHistoryQueryKey } from "@workspace/api-client-react";
 import { 
   Shield, ArrowLeft, Scan, Database, GitBranch, FileText, 
   LayoutList, CheckCircle, ShieldCheck, FileCheck, CheckCircle2, 
   Loader2, AlertTriangle, AlertCircle, MapPin, Search, ChevronRight, Copy,
-  LogOut
+  LogOut, History, Trash2, Clock
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -37,6 +39,7 @@ export default function Dashboard() {
     { id: "comp-chk", icon: CheckCircle2, title: "Compliance Check", group: "Compliance" },
     { id: "pol-gen", icon: ShieldCheck, title: "Policy Generator", group: "Compliance" },
     { id: "audit", icon: FileCheck, title: "Audit Report", group: "Compliance" },
+    { id: "history", icon: History, title: "Saved History", group: "Account" },
   ];
 
   return (
@@ -78,7 +81,7 @@ export default function Dashboard() {
       <div className="flex flex-1 overflow-hidden">
         {/* Sidebar */}
         <aside className="w-[240px] border-r border-[#243044] bg-[#0D1117] flex flex-col py-4 overflow-y-auto hidden md:flex">
-          {["Privacy Tools", "DSAR", "Compliance"].map(group => (
+          {["Privacy Tools", "DSAR", "Compliance", "Account"].map(group => (
             <div key={group} className="mb-6 px-3">
               <h4 className="text-xs font-semibold text-[#5A7090] uppercase tracking-wider mb-2 px-3">{group}</h4>
               <nav className="space-y-1">
@@ -118,6 +121,7 @@ export default function Dashboard() {
             {activeTool === "comp-chk" && <ComplianceCheckTool />}
             {activeTool === "pol-gen" && <PolicyGeneratorTool />}
             {activeTool === "audit" && <AuditReportTool />}
+            {activeTool === "history" && <HistoryTool />}
           </div>
         </main>
       </div>
@@ -185,6 +189,27 @@ function parseJson(text: string) {
   }
 }
 
+function useSaveToHistory() {
+  const qc = useQueryClient();
+  const { mutate } = useSaveHistory({
+    mutation: {
+      onSuccess: () => {
+        qc.invalidateQueries({ queryKey: getListHistoryQueryKey() });
+      },
+    },
+  });
+  return (tool: string, title: string, result: unknown, summary?: string) => {
+    mutate({
+      data: {
+        tool,
+        title,
+        summary: summary ?? null,
+        result: typeof result === "string" ? result : JSON.stringify(result),
+      },
+    });
+  };
+}
+
 // ---------------------------------------------------------
 // Tools
 // ---------------------------------------------------------
@@ -194,6 +219,7 @@ function PiiScannerTool() {
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<any>(null);
   const [error, setError] = useState("");
+  const saveToHistory = useSaveToHistory();
 
   const handleScan = async () => {
     if (!text) return;
@@ -206,7 +232,9 @@ Return ONLY JSON:
 
 Text: ${text}`;
       const res = await fetchAI(prompt);
-      setResult(parseJson(res));
+      const parsed = parseJson(res);
+      setResult(parsed);
+      saveToHistory("pii", `PII Scan — ${parsed.riskLevel} Risk (${parsed.count} found)`, parsed, parsed.recommendation);
     } catch (e) {
       setError("Analysis failed. Please try again.");
     } finally {
@@ -280,6 +308,7 @@ function DataDiscoveryTool() {
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<any>(null);
   const [error, setError] = useState("");
+  const saveToHistory = useSaveToHistory();
 
   const handleRun = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -297,7 +326,9 @@ Data subjects: ${fd.get('subjects')}
 Law: ${fd.get('law')}
 `;
       const res = await fetchAI(prompt);
-      setResult(parseJson(res));
+      const parsed = parseJson(res);
+      setResult(parsed);
+      saveToHistory("discovery", `Data Discovery — ${fd.get('company') ?? "Company"} (${parsed.totalSystems} systems)`, parsed);
     } catch(e) {
       setError("Discovery failed. Please try again.");
     } finally { setLoading(false); }
@@ -410,6 +441,7 @@ function DataMappingTool() {
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<any>(null);
   const [error, setError] = useState("");
+  const saveToHistory = useSaveToHistory();
 
   const handleRun = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -426,7 +458,9 @@ Vendors: ${fd.get('vendors')}
 Transfers: ${fd.get('transfers')}
 `;
       const res = await fetchAI(prompt);
-      setResult(parseJson(res));
+      const parsed = parseJson(res);
+      setResult(parsed);
+      saveToHistory("mapping", `Data Map — ${fd.get('process') ?? "Process"} (${parsed.dataFlows?.length ?? 0} stages)`, parsed);
     } catch(e) {
       setError("Mapping failed. Please try again.");
     } finally { setLoading(false); }
@@ -504,6 +538,7 @@ function RopaGeneratorTool() {
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<any>(null);
   const [error, setError] = useState("");
+  const saveToHistory = useSaveToHistory();
 
   const handleRun = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -519,7 +554,9 @@ Industry: ${fd.get('industry')}
 Activities: ${fd.get('activities')}
 `;
       const res = await fetchAI(prompt);
-      setResult(parseJson(res));
+      const parsed = parseJson(res);
+      setResult(parsed);
+      saveToHistory("ropa", `RoPA — ${fd.get('org') ?? "Org"} (${parsed.entries?.length ?? 0} entries)`, parsed);
     } catch(e) {
       setError("Generation failed.");
     } finally { setLoading(false); }
@@ -586,6 +623,7 @@ function DsarManagerTool() {
   const [error, setError] = useState("");
   const [requests, setRequests] = useState<any[]>([]);
   const [activeTab, setActiveTab] = useState("new");
+  const saveToHistory = useSaveToHistory();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -605,8 +643,10 @@ function DsarManagerTool() {
       Type: ${newReq.type}`;
       const res = await fetchAI(prompt);
       const plan = parseJson(res);
-      setRequests([{...newReq, plan}, ...requests]);
+      const fullReq = {...newReq, plan};
+      setRequests([fullReq, ...requests]);
       setActiveTab("tracker");
+      saveToHistory("dsar-mgr", `DSAR — ${newReq.name} (${newReq.type})`, fullReq);
     } catch(e) {
       setError("Failed to create request plan.");
     } finally { setLoading(false); }
@@ -711,6 +751,7 @@ function DsarResponseTool() {
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<string | null>(null);
   const [error, setError] = useState("");
+  const saveToHistory = useSaveToHistory();
 
   const handleRun = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -730,6 +771,7 @@ Law: ${fd.get('law')}
       const res = await fetchAI(prompt);
       const parsed = parseJson(res);
       setResult(parsed.letter);
+      saveToHistory("dsar-res", `DSAR Letter — ${fd.get('name')} (${fd.get('type')})`, parsed.letter, `Decision: ${fd.get('decision')}`);
     } catch(e) {
       setError("Generation failed.");
     } finally { setLoading(false); }
@@ -805,6 +847,7 @@ function ComplianceCheckTool() {
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<any>(null);
   const [error, setError] = useState("");
+  const saveToHistory = useSaveToHistory();
 
   const handleRun = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -818,7 +861,9 @@ Text: ${fd.get('policy')}
 Framework: ${fd.get('framework')}
 `;
       const res = await fetchAI(prompt);
-      setResult(parseJson(res));
+      const parsed = parseJson(res);
+      setResult(parsed);
+      saveToHistory("comp-chk", `Compliance Check — Grade ${parsed.grade} (${parsed.score}/100) [${fd.get('framework')}]`, parsed, `Score: ${parsed.score}/100`);
     } catch(e) {
       setError("Analysis failed.");
     } finally { setLoading(false); }
@@ -891,6 +936,7 @@ function PolicyGeneratorTool() {
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<string | null>(null);
   const [error, setError] = useState("");
+  const saveToHistory = useSaveToHistory();
 
   const handleRun = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -909,6 +955,7 @@ Jurisdiction: ${fd.get('law')}
       const res = await fetchAI(prompt);
       const parsed = parseJson(res);
       setResult(parsed.policy);
+      saveToHistory("pol-gen", `Privacy Policy — ${fd.get('name')} (${fd.get('law')?.toString().toUpperCase()})`, parsed.policy);
     } catch(e) {
       setError("Generation failed.");
     } finally { setLoading(false); }
@@ -975,6 +1022,7 @@ function AuditReportTool() {
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<any>(null);
   const [error, setError] = useState("");
+  const saveToHistory = useSaveToHistory();
 
   const handleRun = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -991,7 +1039,9 @@ Framework: ${fd.get('framework')}
 Practices: ${fd.get('practices')}
 `;
       const res = await fetchAI(prompt);
-      setResult(parseJson(res));
+      const parsed = parseJson(res);
+      setResult(parsed);
+      saveToHistory("audit", `Audit Report — ${fd.get('company')} Grade ${parsed.grade} (${parsed.overallScore}/100)`, parsed, `Overall score: ${parsed.overallScore}/100`);
     } catch(e) {
       setError("Audit failed.");
     } finally { setLoading(false); }
@@ -1075,6 +1125,112 @@ Practices: ${fd.get('practices')}
                 ))}
              </div>
           </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+const TOOL_LABELS: Record<string, string> = {
+  pii: "PII Scanner",
+  discovery: "Data Discovery",
+  mapping: "Data Mapping",
+  ropa: "RoPA Generator",
+  "dsar-mgr": "DSAR Manager",
+  "dsar-res": "DSAR Response",
+  "comp-chk": "Compliance Check",
+  "pol-gen": "Policy Generator",
+  audit: "Audit Report",
+};
+
+function HistoryTool() {
+  const { data: items, isLoading, isError } = useListHistory();
+  const qc = useQueryClient();
+  const { mutate: doDelete, isPending: deleting } = useDeleteHistory({
+    mutation: {
+      onSuccess: () => qc.invalidateQueries({ queryKey: getListHistoryQueryKey() }),
+    },
+  });
+  const [expanded, setExpanded] = useState<number | null>(null);
+
+  return (
+    <div>
+      <ToolHeader title="Saved History" description="All AI tool results saved to your account." icon={History} />
+
+      {isLoading && <LoadingState />}
+      {isError && <ErrorMessage error="Could not load history. Please refresh." />}
+
+      {!isLoading && !isError && (!items || items.length === 0) && (
+        <div className="bg-[#0D1117] border border-[#243044] rounded-xl p-12 text-center text-[#8FA3BF]">
+          <History className="w-10 h-10 mx-auto mb-4 opacity-30" />
+          <p className="font-medium mb-1">No saved results yet</p>
+          <p className="text-sm text-[#5A7090]">Run any AI tool and its result will appear here automatically.</p>
+        </div>
+      )}
+
+      {items && items.length > 0 && (
+        <div className="space-y-3">
+          {items.map((item) => {
+            const isOpen = expanded === item.id;
+
+            return (
+              <div key={item.id} className="bg-[#0D1117] border border-[#243044] rounded-xl overflow-hidden">
+                <div className="flex items-center justify-between px-5 py-4">
+                  <div className="flex items-center gap-3 flex-1 min-w-0">
+                    <div className="w-2 h-2 rounded-full bg-[#3B82F6] flex-shrink-0" />
+                    <div className="min-w-0">
+                      <div className="font-semibold text-sm truncate">{item.title}</div>
+                      <div className="flex items-center gap-2 mt-0.5">
+                        <span className="text-[10px] font-bold bg-[#3B82F6]/15 text-[#60A5FA] px-2 py-0.5 rounded uppercase tracking-wide">
+                          {TOOL_LABELS[item.tool] ?? item.tool}
+                        </span>
+                        <span className="text-[#5A7090] text-xs flex items-center gap-1">
+                          <Clock className="w-3 h-3" />
+                          {new Date(item.createdAt).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}
+                        </span>
+                      </div>
+                      {item.summary && (
+                        <p className="text-xs text-[#8FA3BF] mt-1 truncate">{item.summary}</p>
+                      )}
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2 flex-shrink-0 ml-4">
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      onClick={() => setExpanded(isOpen ? null : item.id)}
+                      className="text-[#8FA3BF] hover:text-white hover:bg-[#1A2235] text-xs px-3"
+                    >
+                      {isOpen ? "Collapse" : "View"}
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      disabled={deleting}
+                      onClick={() => doDelete({ id: item.id })}
+                      className="text-[#EF4444]/60 hover:text-[#EF4444] hover:bg-[#EF4444]/10 p-2"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </Button>
+                  </div>
+                </div>
+
+                {isOpen && (
+                  <div className="border-t border-[#243044] px-5 py-4 bg-[#06080F]">
+                    <pre className="text-xs text-[#8FA3BF] whitespace-pre-wrap overflow-x-auto max-h-[400px] overflow-y-auto font-mono leading-relaxed">
+                      {(() => {
+                        try {
+                          return JSON.stringify(JSON.parse(item.result), null, 2);
+                        } catch {
+                          return item.result;
+                        }
+                      })()}
+                    </pre>
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </div>
       )}
     </div>
