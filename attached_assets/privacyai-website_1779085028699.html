@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>PrivacyAI — India's #1 AI-Powered Data Privacy Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css"/>
+<style>
+:root {
+  --bg: #06080F;
+  --bg2: #0D1117;
+  --bg3: #131A24;
+  --surface: #1A2235;
+  --surface2: #1F2B40;
+  --border: #243044;
+  --border2: #2E3F58;
+  --accent: #3B82F6;
+  --accent2: #60A5FA;
+  --accent-glow: rgba(59,130,246,0.18);
+  --green: #10B981;
+  --green-glow: rgba(16,185,129,0.15);
+  --purple: #8B5CF6;
+  --amber: #F59E0B;
+  --red: #EF4444;
+  --text: #F0F4FF;
+  --text2: #8FA3BF;
+  --text3: #5A7090;
+  --font: 'Sora', sans-serif;
+  --mono: 'DM Mono', monospace;
+  --radius: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button{font-family:var(--font);cursor:pointer;border:none;outline:none}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+/* ─── NAV ─── */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 2rem;height:64px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);backdrop-filter:blur(20px);background:rgba(6,8,15,0.85)}
+.nav-logo{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:700;letter-spacing:-0.3px}
+.logo-mark{width:32px;height:32px;background:var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;color:#fff}
+.nav-links{display:flex;align-items:center;gap:1.5rem}
+.nav-links a{font-size:13.5px;color:var(--text2);transition:color 0.2s;font-weight:500}
+.nav-links a:hover{color:var(--text)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.btn-ghost{padding:7px 16px;border-radius:8px;font-size:13.5px;font-weight:500;color:var(--text2);background:transparent;transition:all 0.2s}
+.btn-ghost:hover{color:var(--text);background:var(--surface)}
+.btn-primary{padding:8px 18px;border-radius:8px;font-size:13.5px;font-weight:600;background:var(--accent);color:#fff;transition:all 0.2s;box-shadow:0 0 20px var(--accent-glow)}
+.btn-primary:hover{background:#2563EB;box-shadow:0 0 30px rgba(59,130,246,0.3)}
+.btn-lg{padding:13px 28px;border-radius:10px;font-size:15px;font-weight:600;background:var(--accent);color:#fff;transition:all 0.2s;box-shadow:0 0 30px var(--accent-glow);display:inline-flex;align-items:center;gap:8px}
+.btn-lg:hover{background:#2563EB;transform:translateY(-1px);box-shadow:0 4px 40px rgba(59,130,246,0.4)}
+.btn-outline-lg{padding:13px 28px;border-radius:10px;font-size:15px;font-weight:600;background:transparent;color:var(--text);border:1px solid var(--border2);transition:all 0.2s;display:inline-flex;align-items:center;gap:8px}
+.btn-outline-lg:hover{background:var(--surface);border-color:var(--accent)}
+
+/* ─── HERO ─── */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 2rem 80px;position:relative;overflow:hidden}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;opacity:0.25;mask-image:radial-gradient(ellipse 80% 60% at 50% 40%,black,transparent)}
+.hero-glow{position:absolute;top:20%;left:50%;transform:translateX(-50%);width:600px;height:300px;background:radial-gradient(ellipse,rgba(59,130,246,0.15) 0%,transparent 70%);pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:20px;border:1px solid var(--border2);background:var(--surface);font-size:12.5px;color:var(--text2);margin-bottom:24px;animation:fadeUp 0.6s ease both}
+.hero-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(1.3)}}
+.hero h1{font-size:clamp(38px,6vw,72px);font-weight:800;line-height:1.08;letter-spacing:-2px;margin-bottom:20px;animation:fadeUp 0.6s 0.1s ease both}
+.hero h1 .grad{background:linear-gradient(135deg,#60A5FA,#A78BFA,#34D399);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:clamp(15px,2vw,18px);color:var(--text2);max-width:560px;line-height:1.7;margin-bottom:36px;animation:fadeUp 0.6s 0.2s ease both}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;animation:fadeUp 0.6s 0.3s ease both}
+.hero-stats{display:flex;gap:40px;margin-top:60px;padding-top:40px;border-top:1px solid var(--border);animation:fadeUp 0.6s 0.4s ease both;flex-wrap:wrap;justify-content:center}
+.hero-stat{text-align:center}
+.hero-stat-val{font-size:28px;font-weight:700;color:var(--text);letter-spacing:-0.5px}
+.hero-stat-lbl{font-size:12px;color:var(--text3);margin-top:2px;font-weight:500}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─── SECTIONS ─── */
+section{padding:90px 2rem}
+.container{max-width:1100px;margin:0 auto}
+.section-label{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--accent2);text-transform:uppercase;letter-spacing:.12em;margin-bottom:14px}
+.section-label::before{content:'';width:20px;height:2px;background:var(--accent);border-radius:1px}
+.section-title{font-size:clamp(28px,4vw,44px);font-weight:700;letter-spacing:-1px;line-height:1.15;margin-bottom:14px}
+.section-sub{font-size:16px;color:var(--text2);line-height:1.7;max-width:560px}
+.center{text-align:center}
+.center .section-sub{margin:0 auto}
+
+/* ─── TRUST BAR ─── */
+.trust-bar{padding:28px 2rem;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--bg2)}
+.trust-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:16px;justify-content:center;flex-wrap:wrap}
+.trust-lbl{font-size:12px;color:var(--text3);font-weight:500;white-space:nowrap}
+.trust-divider{width:1px;height:20px;background:var(--border2)}
+.trust-item{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--text2);font-weight:500}
+.trust-item i{color:var(--green);font-size:15px}
+
+/* ─── FEATURES ─── */
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--radius-xl);overflow:hidden;margin-top:56px}
+.feature-card{background:var(--bg2);padding:28px;transition:background 0.2s;position:relative;overflow:hidden}
+.feature-card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at top left,var(--accent-glow),transparent 60%);opacity:0;transition:opacity 0.3s}
+.feature-card:hover{background:var(--bg3)}
+.feature-card:hover::before{opacity:1}
+.feature-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-size:20px}
+.fi-blue{background:rgba(59,130,246,.12);color:var(--accent2)}
+.fi-green{background:rgba(16,185,129,.12);color:var(--green)}
+.fi-purple{background:rgba(139,92,246,.12);color:#A78BFA}
+.fi-amber{background:rgba(245,158,11,.12);color:var(--amber)}
+.fi-red{background:rgba(239,68,68,.1);color:#F87171}
+.fi-teal{background:rgba(20,184,166,.12);color:#2DD4BF}
+.fi-indigo{background:rgba(99,102,241,.12);color:#A5B4FC}
+.fi-rose{background:rgba(244,63,94,.1);color:#FB7185}
+.feature-card h3{font-size:16px;font-weight:600;margin-bottom:8px;letter-spacing:-.2px}
+.feature-card p{font-size:13.5px;color:var(--text2);line-height:1.65}
+.feature-tag{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10.5px;font-weight:600;margin-top:10px;letter-spacing:.04em}
+.tag-new{background:rgba(16,185,129,.15);color:var(--green)}
+.tag-hot{background:rgba(239,68,68,.12);color:#F87171}
+
+/* ─── HOW IT WORKS ─── */
+.hiw-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;margin-top:56px}
+.hiw-step{position:relative}
+.hiw-num{font-family:var(--mono);font-size:11px;color:var(--accent2);margin-bottom:12px;font-weight:500}
+.hiw-step h3{font-size:17px;font-weight:600;margin-bottom:8px;letter-spacing:-.2px}
+.hiw-step p{font-size:13.5px;color:var(--text2);line-height:1.65}
+.hiw-line{position:absolute;top:24px;left:100%;width:2rem;height:1px;background:linear-gradient(90deg,var(--border2),transparent);display:none}
+@media(min-width:768px){.hiw-line{display:block}}
+
+/* ─── COMPLIANCE BADGES ─── */
+.compliance-grid{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px;justify-content:center}
+.comp-badge{display:flex;align-items:center;gap:9px;padding:10px 16px;border-radius:10px;border:1px solid var(--border2);background:var(--surface);font-size:13px;font-weight:600;color:var(--text)}
+.comp-badge i{font-size:18px;color:var(--green)}
+
+/* ─── PRICING ─── */
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.5rem;margin-top:56px}
+.pricing-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-xl);padding:30px;position:relative;transition:border-color 0.2s}
+.pricing-card.popular{border-color:var(--accent);background:var(--bg3)}
+.popular-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;font-size:11px;font-weight:700;padding:3px 12px;border-radius:20px;white-space:nowrap;letter-spacing:.04em}
+.pricing-name{font-size:13px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.pricing-price{font-size:38px;font-weight:800;letter-spacing:-1.5px;margin-bottom:4px}
+.pricing-price span{font-size:16px;font-weight:500;color:var(--text2);letter-spacing:0}
+.pricing-desc{font-size:13px;color:var(--text3);margin-bottom:24px}
+.pricing-divider{height:1px;background:var(--border);margin-bottom:20px}
+.pricing-features{display:flex;flex-direction:column;gap:10px;margin-bottom:28px}
+.pricing-feature{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--text2)}
+.pricing-feature i{color:var(--green);font-size:15px;flex-shrink:0}
+.pricing-feature.off{color:var(--text3)}
+.pricing-feature.off i{color:var(--text3)}
+.btn-plan{width:100%;padding:11px;border-radius:9px;font-size:14px;font-weight:600;transition:all 0.2s}
+.btn-plan-primary{background:var(--accent);color:#fff;box-shadow:0 0 20px var(--accent-glow)}
+.btn-plan-primary:hover{background:#2563EB}
+.btn-plan-outline{background:transparent;color:var(--text);border:1px solid var(--border2)}
+.btn-plan-outline:hover{background:var(--surface);border-color:var(--accent2)}
+
+/* ─── TESTIMONIALS ─── */
+.testimonials-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem;margin-top:52px}
+.testimonial-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;position:relative}
+.testimonial-card::before{content:'\201C';position:absolute;top:16px;right:20px;font-size:48px;color:var(--border2);font-family:Georgia,serif;line-height:1}
+.t-stars{display:flex;gap:3px;margin-bottom:12px}
+.t-stars i{color:var(--amber);font-size:14px}
+.t-text{font-size:14px;color:var(--text2);line-height:1.7;margin-bottom:16px}
+.t-author{display:flex;align-items:center;gap:10px}
+.t-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;flex-shrink:0}
+.t-name{font-size:13.5px;font-weight:600}
+.t-role{font-size:12px;color:var(--text3)}
+
+/* ─── CTA BANNER ─── */
+.cta-banner{background:linear-gradient(135deg,var(--surface) 0%,#0F1E35 100%);border:1px solid var(--border2);border-radius:var(--radius-xl);padding:56px 40px;text-align:center;position:relative;overflow:hidden}
+.cta-banner::before{content:'';position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,rgba(59,130,246,0.15),transparent 70%)}
+.cta-banner::after{content:'';position:absolute;bottom:-40px;left:-40px;width:200px;height:200px;background:radial-gradient(circle,rgba(139,92,246,0.1),transparent 70%)}
+.cta-banner h2{font-size:clamp(26px,4vw,40px);font-weight:700;letter-spacing:-1px;margin-bottom:12px}
+.cta-banner p{font-size:16px;color:var(--text2);margin-bottom:32px}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* ─── FOOTER ─── */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:56px 2rem 32px}
+.footer-inner{max-width:1100px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:48px}
+@media(max-width:768px){.footer-top{grid-template-columns:1fr 1fr}}
+.footer-brand p{font-size:13.5px;color:var(--text3);margin-top:12px;line-height:1.7;max-width:260px}
+.footer-col h4{font-size:12.5px;font-weight:600;color:var(--text);text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px}
+.footer-col a{display:block;font-size:13.5px;color:var(--text3);margin-bottom:9px;transition:color 0.2s}
+.footer-col a:hover{color:var(--text2)}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;padding-top:24px;border-top:1px solid var(--border);flex-wrap:wrap;gap:12px}
+.footer-bottom p{font-size:12.5px;color:var(--text3)}
+.footer-badges{display:flex;gap:8px;flex-wrap:wrap}
+.footer-badge{padding:3px 9px;border-radius:20px;border:1px solid var(--border2);font-size:11px;color:var(--text3)}
+
+/* ─── DASHBOARD ─── */
+#dashboard{display:none;min-height:100vh;background:var(--bg);padding-top:64px}
+.dash-layout{display:flex;height:calc(100vh - 64px)}
+.dash-sidebar{width:220px;flex-shrink:0;background:var(--bg2);border-right:1px solid var(--border);padding:20px 0;overflow-y:auto;position:sticky;top:64px;height:calc(100vh - 64px)}
+.dash-sidebar-section{padding:0 12px;margin-bottom:6px}
+.dash-sidebar-label{font-size:10.5px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;padding:8px 12px 4px}
+.dash-nav-item{display:flex;align-items:center;gap:9px;padding:8px 12px;border-radius:8px;font-size:13px;color:var(--text2);cursor:pointer;transition:all 0.15s;margin:1px 0}
+.dash-nav-item:hover{background:var(--surface);color:var(--text)}
+.dash-nav-item.active{background:rgba(59,130,246,.12);color:var(--accent2)}
+.dash-nav-item i{font-size:16px;flex-shrink:0}
+.dash-nav-item .badge-new{font-size:9px;font-weight:700;padding:1px 5px;border-radius:4px;background:var(--green);color:#fff;margin-left:auto}
+.dash-main{flex:1;overflow-y:auto;padding:28px}
+.dash-header{margin-bottom:24px}
+.dash-header h2{font-size:22px;font-weight:700;letter-spacing:-.4px;margin-bottom:4px}
+.dash-header p{font-size:13.5px;color:var(--text2)}
+
+/* TOOL CARDS */
+textarea{width:100%;min-height:110px;padding:10px 12px;border:1px solid var(--border2);border-radius:var(--radius);font-size:13px;font-family:var(--font);resize:vertical;color:var(--text);background:var(--surface);line-height:1.6}
+textarea:focus{outline:none;border-color:var(--accent)}
+textarea::placeholder{color:var(--text3)}
+.d-field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+.d-field label{font-size:12px;color:var(--text3);font-weight:500}
+.d-field input,.d-field select{padding:8px 11px;border:1px solid var(--border2);border-radius:8px;font-size:13px;color:var(--text);background:var(--surface);font-family:var(--font)}
+.d-field input:focus,.d-field select:focus{outline:none;border-color:var(--accent)}
+.d-field input::placeholder{color:var(--text3)}
+.d-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.d-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;background:var(--accent);color:#fff;transition:all 0.2s;width:100%;justify-content:center;margin-top:8px;border:none;font-family:var(--font)}
+.d-btn:hover{background:#2563EB}
+.d-btn:disabled{opacity:0.45;cursor:not-allowed}
+.d-btn-sm{padding:5px 11px;font-size:12px;width:auto;margin-top:0;background:var(--surface);color:var(--text2);border:1px solid var(--border2)}
+.d-btn-sm:hover{background:var(--surface2);color:var(--text)}
+.result-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1rem 1.1rem;margin-top:1rem}
+.r-header{display:flex;align-items:center;gap:8px;margin-bottom:.9rem;flex-wrap:wrap}
+.r-title{font-size:14px;font-weight:600;flex:1;color:var(--text)}
+.r-badge{padding:2px 9px;border-radius:20px;font-size:11.5px;font-weight:600}
+.rb-red{background:rgba(239,68,68,.15);color:#F87171}
+.rb-amber{background:rgba(245,158,11,.15);color:#FCD34D}
+.rb-green{background:rgba(16,185,129,.15);color:#34D399}
+.rb-blue{background:rgba(59,130,246,.15);color:var(--accent2)}
+.rb-purple{background:rgba(139,92,246,.15);color:#A78BFA}
+.slbl{font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.r-content{font-size:13px;color:var(--text2);line-height:1.7;white-space:pre-wrap}
+.r-finding{display:flex;align-items:flex-start;gap:7px;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px;color:var(--text2)}
+.r-finding:last-child{border-bottom:none}
+.r-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.rd-red{background:#EF4444}.rd-amber{background:#F59E0B}.rd-green{background:#10B981}.rd-blue{background:#3B82F6}
+.r-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:.9rem}
+.r-metric{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:10px;text-align:center}
+.r-metric-val{font-size:20px;font-weight:700;color:var(--text)}
+.r-metric-lbl{font-size:11px;color:var(--text3);margin-top:2px}
+.d-chip-group{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.d-chip{background:var(--surface);border:1px solid var(--border2);border-radius:20px;padding:2px 9px;font-size:11.5px;color:var(--text3)}
+.d-loading{display:flex;align-items:center;gap:10px;color:var(--text3);font-size:13px;padding:.9rem 0}
+.d-spinner{width:16px;height:16px;border:2px solid var(--border2);border-top-color:var(--accent2);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pb{height:5px;background:var(--surface);border-radius:3px;margin-top:5px;overflow:hidden}
+.pf{height:100%;border-radius:3px}
+.sys-card{border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px;margin-bottom:8px;background:var(--surface)}
+.sys-header{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.sys-icon{width:30px;height:30px;border-radius:8px;background:var(--bg3);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.map-flow{display:flex;flex-direction:column;gap:0;margin:10px 0}
+.map-stage-title{font-size:10.5px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px}
+.map-nodes{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.map-node{padding:5px 10px;border-radius:8px;border:1px solid var(--border2);font-size:12px;color:var(--text2);background:var(--surface)}
+.map-arrow{text-align:center;color:var(--text3);font-size:16px;line-height:1;margin:2px 0}
+.flow-table{width:100%;border-collapse:collapse;font-size:12.5px}
+.flow-table th{text-align:left;padding:7px 8px;border-bottom:1px solid var(--border2);font-weight:500;font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.05em}
+.flow-table td{padding:7px 8px;border-bottom:1px solid var(--border);color:var(--text2);vertical-align:top}
+.flow-table tr:last-child td{border-bottom:none}
+.ropa-entry{border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px;margin-bottom:8px;background:var(--surface)}
+.ropa-grid{display:grid;grid-template-columns:120px 1fr;gap:4px 12px;font-size:12.5px}
+.ropa-key{color:var(--text3);padding:3px 0}
+.ropa-val{color:var(--text2);padding:3px 0;border-bottom:1px solid var(--border)}
+.d-tl-item{display:flex;gap:9px;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px}
+.d-tl-item:last-child{border-bottom:none}
+.d-tl-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:5px;background:var(--border2)}
+.dsar-item{padding:9px 11px;border:1px solid var(--border);border-radius:var(--radius);margin-bottom:7px;background:var(--surface)}
+.dsar-meta{font-size:11.5px;color:var(--text3)}
+.sub-tabs{display:flex;gap:6px;margin-bottom:12px}
+.sub-tab{padding:5px 12px;font-size:12px;border:1px solid var(--border2);border-radius:20px;cursor:pointer;background:transparent;color:var(--text3);font-family:var(--font)}
+.sub-tab.active{background:var(--accent);color:#fff;border-color:transparent}
+.d-empty{text-align:center;padding:2rem 1rem;color:var(--text3);font-size:13px}
+.road-phase{padding:9px;border:1px solid var(--border);border-radius:var(--radius);margin-bottom:7px;background:var(--surface)}
+.d-info{padding:10px 12px;background:rgba(59,130,246,.07);border:1px solid rgba(59,130,246,.2);border-radius:var(--radius);font-size:13px;color:var(--text2);margin-bottom:12px}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .nav-links{display:none}
+  .dash-sidebar{display:none}
+  .dash-main{padding:16px}
+  .d-row{grid-template-columns:1fr}
+  .r-metrics{grid-template-columns:1fr 1fr}
+  .footer-top{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <div class="nav-logo">
+    <div class="logo-mark"><i class="ti ti-shield-lock" aria-hidden="true"></i></div>
+    PrivacyAI
+  </div>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#compliance">Compliance</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#testimonials">Reviews</a>
+    <a href="https://docs.privacyai.in">Docs</a>
+  </div>
+  <div class="nav-actions">
+    <button class="btn-ghost" onclick="showDashboard()">Sign in</button>
+    <button class="btn-primary" onclick="showDashboard()">Start free trial</button>
+  </div>
+</nav>
+
+<!-- ─── LANDING PAGE ─── -->
+<div id="landing">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-badge">
+    <span class="dot"></span>
+    India's #1 AI-Powered Data Privacy Platform · DPDP Act 2023 Ready
+  </div>
+  <h1>Data Privacy<br/>Made <span class="grad">Effortless</span></h1>
+  <p>PII scanning, data discovery, data mapping, DSAR management, and compliance reporting — all automated by AI. Built for Indian companies under the DPDP Act 2023.</p>
+  <div class="hero-btns">
+    <button class="btn-lg" onclick="showDashboard()"><i class="ti ti-sparkles" aria-hidden="true"></i>Try Free — No Card Needed</button>
+    <button class="btn-outline-lg" onclick="showDashboard()"><i class="ti ti-player-play" aria-hidden="true"></i>Watch demo</button>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hero-stat-val">2,400+</div><div class="hero-stat-lbl">Companies protected</div></div>
+    <div class="hero-stat"><div class="hero-stat-val">₹0</div><div class="hero-stat-lbl">Compliance fines paid</div></div>
+    <div class="hero-stat"><div class="hero-stat-val">8 tools</div><div class="hero-stat-lbl">In one platform</div></div>
+    <div class="hero-stat"><div class="hero-stat-val">30 min</div><div class="hero-stat-lbl">Time to compliance</div></div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-inner">
+    <span class="trust-lbl">Trusted by companies complying with</span>
+    <div class="trust-divider"></div>
+    <div class="trust-item"><i class="ti ti-check"></i>India DPDP Act 2023</div>
+    <div class="trust-divider"></div>
+    <div class="trust-item"><i class="ti ti-check"></i>GDPR (EU)</div>
+    <div class="trust-divider"></div>
+    <div class="trust-item"><i class="ti ti-check"></i>ISO 27701</div>
+    <div class="trust-divider"></div>
+    <div class="trust-item"><i class="ti ti-check"></i>CCPA (USA)</div>
+    <div class="trust-divider"></div>
+    <div class="trust-item"><i class="ti ti-check"></i>RBI Guidelines</div>
+    <div class="trust-divider"></div>
+    <div class="trust-item"><i class="ti ti-check"></i>HIPAA</div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="container">
+    <div class="center">
+      <div class="section-label"><i class="ti ti-layout-grid" aria-hidden="true" style="font-size:13px"></i>Platform Features</div>
+      <h2 class="section-title">Everything your business<br/>needs for data privacy</h2>
+      <p class="section-sub">One AI-powered platform replaces 5 separate tools. Handle every aspect of data privacy compliance automatically.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon fi-red"><i class="ti ti-scan" aria-hidden="true"></i></div>
+        <h3>PII Scanner</h3>
+        <p>Instantly detect Aadhaar, PAN, phone numbers, emails, bank details, and 30+ PII types in any text or document. Get risk scoring and remediation guidance.</p>
+        <span class="feature-tag tag-hot">Most used</span>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon fi-blue"><i class="ti ti-database-search" aria-hidden="true"></i></div>
+        <h3>Data Discovery</h3>
+        <p>Automatically discover where personal data lives across all your systems — databases, CRMs, spreadsheets, cloud storage — with sensitivity classification and risk mapping.</p>
+        <span class="feature-tag tag-new">New</span>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon fi-purple"><i class="ti ti-topology-star" aria-hidden="true"></i></div>
+        <h3>Data Flow Mapping</h3>
+        <p>Visualise exactly how personal data moves through your organisation — collection, processing, storage, sharing, and deletion — with a full data transfer registry.</p>
+        <span class="feature-tag tag-new">New</span>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon fi-teal"><i class="ti ti-table" aria-hidden="true"></i></div>
+        <h3>RoPA Generator</h3>
+        <p>Automatically generate Records of Processing Activities (RoPA) for every business process. Mandatory under GDPR Article 30 and recommended under DPDP.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon fi-amber"><i class="ti ti-inbox" aria-hidden="true"></i></div>
+        <h3>DSAR Management</h3>
+        <p>Log, track, and manage Data Subject Access Requests end-to-end. AI generates action plans, tracks deadlines, and ensures you never miss a legal obligation.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon fi-indigo"><i class="ti ti-mail" aria-hidden="true"></i></div>
+        <h3>DSAR Response Generator</h3>
+        <p>Generate legally compliant response letters for Access, Erasure, Correction, and Portability requests in seconds. Copy-paste ready for your team.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon fi-green"><i class="ti ti-file-text" aria-hidden="true"></i></div>
+        <h3>Privacy Policy Generator</h3>
+        <p>Create tailored, jurisdiction-specific privacy policies in minutes. Auto-updated for DPDP Act 2023, GDPR, and CCPA. Covers grievance officer requirements.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon fi-rose"><i class="ti ti-report-analytics" aria-hidden="true"></i></div>
+        <h3>Privacy Audit Reports</h3>
+        <p>Get scored compliance audits across all major frameworks. Identify critical gaps, quick wins, and a prioritised remediation roadmap your team can act on.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="container">
+    <div class="center">
+      <div class="section-label"><i class="ti ti-route" aria-hidden="true" style="font-size:13px"></i>How it works</div>
+      <h2 class="section-title">Compliance in 4 simple steps</h2>
+      <p class="section-sub">Go from zero to fully compliant in under 30 minutes. No legal degree required.</p>
+    </div>
+    <div class="hiw-steps">
+      <div class="hiw-step">
+        <div class="hiw-num">01 ——</div>
+        <h3>Describe your systems</h3>
+        <p>Tell us what databases, tools, and platforms you use. Our AI does the rest — no technical setup needed.</p>
+        <div class="hiw-line"></div>
+      </div>
+      <div class="hiw-step">
+        <div class="hiw-num">02 ——</div>
+        <h3>AI discovers & maps data</h3>
+        <p>We automatically find where PII lives, how it flows, who processes it, and what risks exist across your organisation.</p>
+        <div class="hiw-line"></div>
+      </div>
+      <div class="hiw-step">
+        <div class="hiw-num">03 ——</div>
+        <h3>Generate documents</h3>
+        <p>Privacy policies, RoPA, DSAR responses, compliance reports — generated instantly and ready to use.</p>
+        <div class="hiw-line"></div>
+      </div>
+      <div class="hiw-step">
+        <div class="hiw-num">04 ——</div>
+        <h3>Stay compliant always</h3>
+        <p>Manage ongoing DSARs, monitor risks, and get alerts — so you stay compliant as your business evolves.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPLIANCE -->
+<section id="compliance">
+  <div class="container center">
+    <div class="section-label"><i class="ti ti-certificate" aria-hidden="true" style="font-size:13px"></i>Compliance Coverage</div>
+    <h2 class="section-title">Built for every major<br/>privacy regulation</h2>
+    <p class="section-sub">Whether you're a startup or an enterprise, PrivacyAI covers all the privacy laws that apply to your business — including India's new DPDP Act 2023.</p>
+    <div class="compliance-grid">
+      <div class="comp-badge"><i class="ti ti-check-circle" aria-hidden="true"></i>India DPDP Act 2023</div>
+      <div class="comp-badge"><i class="ti ti-check-circle" aria-hidden="true"></i>GDPR (EU)</div>
+      <div class="comp-badge"><i class="ti ti-check-circle" aria-hidden="true"></i>CCPA (California)</div>
+      <div class="comp-badge"><i class="ti ti-check-circle" aria-hidden="true"></i>ISO 27701</div>
+      <div class="comp-badge"><i class="ti ti-check-circle" aria-hidden="true"></i>RBI Data Guidelines</div>
+      <div class="comp-badge"><i class="ti ti-check-circle" aria-hidden="true"></i>HIPAA</div>
+      <div class="comp-badge"><i class="ti ti-check-circle" aria-hidden="true"></i>SEBI Cybersecurity</div>
+      <div class="comp-badge"><i class="ti ti-check-circle" aria-hidden="true"></i>IT Act 2000 (India)</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" style="background:var(--bg2);border-top:1px solid var(--border)">
+  <div class="container">
+    <div class="center">
+      <div class="section-label"><i class="ti ti-tag" aria-hidden="true" style="font-size:13px"></i>Simple Pricing</div>
+      <h2 class="section-title">Plans built for Indian businesses</h2>
+      <p class="section-sub">No hidden fees. No per-feature charges. One flat price includes everything. Pay in INR.</p>
+    </div>
+    <div class="pricing-grid">
+      <!-- Starter -->
+      <div class="pricing-card">
+        <div class="pricing-name">Starter</div>
+        <div class="pricing-price">₹999<span>/month</span></div>
+        <div class="pricing-desc">For freelancers & early startups</div>
+        <div class="pricing-divider"></div>
+        <div class="pricing-features">
+          <div class="pricing-feature"><i class="ti ti-check" aria-hidden="true"></i>100 PII scans/month</div>
+          <div class="pricing-feature"><i class="ti ti-check" aria-hidden="true"></i>5 Privacy policy generations</div>
+          <div class="pricing-feature"><i class="ti ti-check" aria-hidden="true"></i>Basic DSAR management (10 requests)</div>
+          <div class="pricing-feature"><i class="ti ti-check" aria-hidden="true"></i>1 Compliance report</div>
+          <div class="pricing-feature off"><i class="ti ti-x" aria-hidden="true"></i>Data discovery</div>
+          <div class="pricing-feature off"><i class="ti ti-x" aria-hidden="true"></i>Data flow mapping</div>
+          <div class="pricing-feature off"><i class="ti ti-x" aria-hidden="true"></i>RoPA generator</div>
+        </div>
+        <button class="btn-plan btn-plan-outline" onclick="showDashboard()">Get started free</button>
+      </div>
+      <!-- Growth -->
+      <div class="pricing-card popular">
+        <div class="popular-badge">⚡ Most popular</div>
+        <div class="pricing-name">Growth</div>
+        <div class="pricing-price">₹2,999<span>/month</span></div>
+        <div class="pricing-desc">For SMBs and growing startups</div>
+        <div class="pricing-divider"></div>
+        <div class="pricing-features">
+          <div class="pricing-feature"><i class="ti ti-check" aria-hidden="true"></i>Unlimited PII scans</div>
+          <div class="pricing-feature"><i class="ti ti-check" aria-hidden="true"></i>Unlimited policy generation</div>
+          <div class="pricing-feature"><i class="ti ti-check" aria-hidden="true"></i>Full DSAR management</div>
+          <div class="pricing-feature"><i class="ti ti-check" aria-hidden="true"></i>Data discovery (up to 20 systems)</div>
+          <div class="pricing-feature"><i class="ti ti-check" aria-hidden="true"></i>Data flow mapping</div>
+          <div class="pricing-feature"><i class="ti ti-check" aria-hidden="true"></i>RoPA generator</div>
+          <div class="pricing-feature"><i class="ti ti-check" aria-hidden="true"></i>Priority email support</div>
+        </div>
+        <button class="btn-plan btn-plan-primary" onclick="showDashboard()">Start 14-day free trial</button>
+      </div>
+      <!-- Enterprise -->
+      <div class="pricing-card">
+        <div class="pricing-name">Enterprise</div>
+        <div class="pricing-price">₹9,999<span>/month</span></div>
+        <div class="pricing-desc">For large companies & enterprises</div>
+        <div class="pricing-divider"></div>
+        <div class="pricing-features">
+          <div class="pricing-feature"><i class="ti ti-check" aria-hidden="true"></i>Everything in Growth</div>
+          <div class="pricing-feature"><i class="ti ti-check" aria-hidden="true"></i>Unlimited systems discovery</div>
+          <div class="pricing-feature"><i class="ti ti-check" aria-hidden="true"></i>Custom compliance frameworks</div>
+          <div class="pricing-feature"><i class="ti ti-check" aria-hidden="true"></i>API access</div>
+          <div class="pricing-feature"><i class="ti ti-check" aria-hidden="true"></i>Dedicated DPO consultant</div>
+          <div class="pricing-feature"><i class="ti ti-check" aria-hidden="true"></i>SSO / SAML integration</div>
+          <div class="pricing-feature"><i class="ti ti-check" aria-hidden="true"></i>24/7 phone support</div>
+        </div>
+        <button class="btn-plan btn-plan-outline" onclick="showDashboard()">Contact sales</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="center">
+      <div class="section-label"><i class="ti ti-stars" aria-hidden="true" style="font-size:13px"></i>Customer Reviews</div>
+      <h2 class="section-title">Loved by Indian businesses</h2>
+      <p class="section-sub">From fintech startups to healthcare companies — see how PrivacyAI is simplifying compliance across India.</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="t-stars"><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i></div>
+        <p class="t-text">We went from having zero privacy documentation to being fully DPDP-compliant in one afternoon. The data discovery feature found PII in places we didn't even know to look. Absolutely incredible.</p>
+        <div class="t-author">
+          <div class="t-avatar" style="background:linear-gradient(135deg,#3B82F6,#8B5CF6)">R</div>
+          <div><div class="t-name">Rahul Kapoor</div><div class="t-role">CTO, Fintech startup · Bangalore</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="t-stars"><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i></div>
+        <p class="t-text">Our legal team used to take 2 weeks to respond to DSARs. PrivacyAI generates a complete, legally sound response in seconds. We handle 10x more requests with half the effort.</p>
+        <div class="t-author">
+          <div class="t-avatar" style="background:linear-gradient(135deg,#10B981,#3B82F6)">P</div>
+          <div><div class="t-name">Priya Sharma</div><div class="t-role">DPO, HealthTech company · Mumbai</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="t-stars"><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i></div>
+        <p class="t-text">The data flow mapping is exactly what we needed before our ISO 27701 audit. Mapped our entire customer data pipeline in 5 minutes. The auditors were impressed.</p>
+        <div class="t-author">
+          <div class="t-avatar" style="background:linear-gradient(135deg,#F59E0B,#EF4444)">A</div>
+          <div><div class="t-name">Amit Verma</div><div class="t-role">Founder, EdTech platform · Delhi</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="background:var(--bg2);border-top:1px solid var(--border)">
+  <div class="container">
+    <div class="cta-banner">
+      <h2>Start protecting your customers'<br/>data today — for free</h2>
+      <p>Join 2,400+ Indian companies already using PrivacyAI. No credit card. No setup fees.</p>
+      <div class="cta-btns">
+        <button class="btn-lg" onclick="showDashboard()"><i class="ti ti-rocket" aria-hidden="true"></i>Launch the platform</button>
+        <button class="btn-outline-lg" onclick="window.open('mailto:hello@privacyai.in')"><i class="ti ti-mail" aria-hidden="true"></i>Talk to our team</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:0">
+          <div class="logo-mark"><i class="ti ti-shield-lock" aria-hidden="true"></i></div>
+          PrivacyAI
+        </div>
+        <p>India's most comprehensive AI-powered data privacy and compliance platform. Built for the DPDP Act era.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="#features">PII Scanner</a>
+        <a href="#features">Data Discovery</a>
+        <a href="#features">Data Mapping</a>
+        <a href="#features">DSAR Manager</a>
+        <a href="#features">Privacy Audit</a>
+      </div>
+      <div class="footer-col">
+        <h4>Compliance</h4>
+        <a href="#">DPDP Act 2023</a>
+        <a href="#">GDPR Guide</a>
+        <a href="#">CCPA Guide</a>
+        <a href="#">ISO 27701</a>
+        <a href="#">RBI Guidelines</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About us</a>
+        <a href="#">Blog</a>
+        <a href="#">Careers</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 PrivacyAI Technologies Pvt. Ltd. · Made in India 🇮🇳 · CIN: U72900DL2024PTC123456</p>
+      <div class="footer-badges">
+        <span class="footer-badge">DPDP Compliant</span>
+        <span class="footer-badge">GDPR Ready</span>
+        <span class="footer-badge">ISO 27701</span>
+        <span class="footer-badge">SSL Secured</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</div><!-- /landing -->
+
+<!-- ─── DASHBOARD ─── -->
+<div id="dashboard">
+<nav>
+  <div class="nav-logo">
+    <div class="logo-mark"><i class="ti ti-shield-lock" aria-hidden="true"></i></div>
+    PrivacyAI <span style="font-size:12px;font-weight:400;color:var(--text3);margin-left:4px">Dashboard</span>
+  </div>
+  <div class="nav-actions">
+    <span style="font-size:13px;color:var(--text2)">Free Trial</span>
+    <div style="width:32px;height:32px;background:linear-gradient(135deg,#3B82F6,#8B5CF6);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700">U</div>
+    <button class="btn-ghost" onclick="showLanding()">← Back to site</button>
+  </div>
+</nav>
+<div class="dash-layout">
+  <div class="dash-sidebar">
+    <div class="dash-sidebar-label">Privacy Tools</div>
+    <div class="dash-sidebar-section">
+      <div class="dash-nav-item active" onclick="showTool('scan',this)"><i class="ti ti-scan" aria-hidden="true"></i>PII Scanner</div>
+      <div class="dash-nav-item" onclick="showTool('discovery',this)"><i class="ti ti-database-search" aria-hidden="true"></i>Data Discovery <span class="badge-new">NEW</span></div>
+      <div class="dash-nav-item" onclick="showTool('mapping',this)"><i class="ti ti-topology-star" aria-hidden="true"></i>Data Mapping <span class="badge-new">NEW</span></div>
+      <div class="dash-nav-item" onclick="showTool('ropa',this)"><i class="ti ti-table" aria-hidden="true"></i>RoPA Generator</div>
+    </div>
+    <div class="dash-sidebar-label">DSAR</div>
+    <div class="dash-sidebar-section">
+      <div class="dash-nav-item" onclick="showTool('dsar',this)"><i class="ti ti-inbox" aria-hidden="true"></i>DSAR Manager</div>
+      <div class="dash-nav-item" onclick="showTool('respond',this)"><i class="ti ti-mail" aria-hidden="true"></i>DSAR Response</div>
+    </div>
+    <div class="dash-sidebar-label">Compliance</div>
+    <div class="dash-sidebar-section">
+      <div class="dash-nav-item" onclick="showTool('compliance',this)"><i class="ti ti-clipboard-check" aria-hidden="true"></i>Compliance Check</div>
+      <div class="dash-nav-item" onclick="showTool('policy',this)"><i class="ti ti-file-text" aria-hidden="true"></i>Policy Generator</div>
+      <div class="dash-nav-item" onclick="showTool('audit',this)"><i class="ti ti-report-analytics" aria-hidden="true"></i>Audit Report</div>
+    </div>
+  </div>
+
+  <div class="dash-main">
+    <!-- PII SCANNER -->
+    <div id="tool-scan" class="tool-panel">
+      <div class="dash-header"><h2><i class="ti ti-scan" aria-hidden="true" style="color:var(--accent2);margin-right:8px;font-size:20px;vertical-align:-3px"></i>PII Scanner</h2><p>Detect personally identifiable information in any text — Aadhaar, PAN, emails, phone numbers, bank details and more.</p></div>
+      <textarea id="scan-input" placeholder="Paste any text to scan for PII...&#10;Example: My Aadhaar is 1234-5678-9012, PAN ABCDE1234F, email rahul@gmail.com, bank account 98765432101"></textarea>
+      <button class="d-btn" id="scan-btn" onclick="runScan()"><i class="ti ti-search" aria-hidden="true"></i>Scan for PII</button>
+      <div id="scan-result"></div>
+    </div>
+
+    <!-- DATA DISCOVERY -->
+    <div id="tool-discovery" class="tool-panel" style="display:none">
+      <div class="dash-header"><h2><i class="ti ti-database-search" aria-hidden="true" style="color:var(--accent2);margin-right:8px;font-size:20px;vertical-align:-3px"></i>Data Discovery</h2><p>Find where personal data lives across all your systems. Get sensitivity classification, risk scoring, and compliance gap analysis.</p></div>
+      <div class="d-info"><i class="ti ti-info-circle" aria-hidden="true" style="margin-right:6px"></i>Describe your systems in plain English — databases, CRMs, cloud storage, messaging apps, spreadsheets, etc.</div>
+      <div class="d-row">
+        <div class="d-field"><label>Company name</label><input id="disc-company" placeholder="e.g. HealthFirst Pvt Ltd"/></div>
+        <div class="d-field"><label>Industry</label>
+          <select id="disc-industry"><option>Healthcare</option><option>Fintech</option><option>E-commerce</option><option>HR / Recruitment</option><option>EdTech</option><option>SaaS / Technology</option><option>Logistics</option></select>
+        </div>
+      </div>
+      <div class="d-field"><label>Systems and databases in use</label>
+        <textarea id="disc-systems" style="min-height:90px" placeholder="E.g.: MySQL database with customer orders, Google Sheets with employee salaries, Zoho CRM with leads, WhatsApp Business for customer support, AWS S3 with scanned Aadhaar documents, Razorpay payment logs, Tally for accounting..."></textarea>
+      </div>
+      <div class="d-row">
+        <div class="d-field"><label>Data subjects (approx)</label>
+          <select id="disc-subjects"><option>Under 1,000</option><option>1,000–10,000</option><option>10,000–1 lakh</option><option>1 lakh+</option></select>
+        </div>
+        <div class="d-field"><label>Applicable law</label>
+          <select id="disc-law"><option>India DPDP Act 2023</option><option>GDPR</option><option>Both DPDP + GDPR</option></select>
+        </div>
+      </div>
+      <button class="d-btn" id="disc-btn" onclick="runDiscovery()"><i class="ti ti-database-search" aria-hidden="true"></i>Run Data Discovery</button>
+      <div id="disc-result"></div>
+    </div>
+
+    <!-- DATA MAPPING -->
+    <div id="tool-mapping" class="tool-panel" style="display:none">
+      <div class="dash-header"><h2><i class="ti ti-topology-star" aria-hidden="true" style="color:var(--accent2);margin-right:8px;font-size:20px;vertical-align:-3px"></i>Data Flow Mapping</h2><p>Generate a visual map of how personal data flows through your organisation — collection, processing, storage, sharing, and deletion.</p></div>
+      <div class="d-row">
+        <div class="d-field"><label>Company / process name</label><input id="map-company" placeholder="e.g. Swiggy Order Flow"/></div>
+        <div class="d-field"><label>Business process</label>
+          <select id="map-process">
+            <option value="customer onboarding and account creation">Customer onboarding</option>
+            <option value="online order and payment processing">Order & payment flow</option>
+            <option value="employee HR and payroll processing">HR & payroll</option>
+            <option value="user registration and KYC verification">User registration & KYC</option>
+            <option value="marketing and lead generation">Marketing & lead gen</option>
+            <option value="customer support and helpdesk">Customer support</option>
+            <option value="loan or credit application processing">Loan / credit application</option>
+            <option value="healthcare patient data management">Patient data management</option>
+          </select>
+        </div>
+      </div>
+      <div class="d-row">
+        <div class="d-field"><label>Data types involved</label><input id="map-datatypes" placeholder="e.g. Aadhaar, PAN, bank details, GPS..."/></div>
+        <div class="d-field"><label>Third-party vendors</label><input id="map-vendors" placeholder="e.g. AWS, Razorpay, Twilio, Zoho"/></div>
+      </div>
+      <div class="d-field"><label>Cross-border data transfers</label>
+        <select id="map-transfers"><option>No cross-border transfers</option><option>Data sent to USA vendors</option><option>Data sent to EU vendors</option><option>Data sent to multiple countries</option></select>
+      </div>
+      <button class="d-btn" id="map-btn" onclick="runMapping()"><i class="ti ti-topology-star" aria-hidden="true"></i>Generate Data Flow Map</button>
+      <div id="map-result"></div>
+    </div>
+
+    <!-- RoPA -->
+    <div id="tool-ropa" class="tool-panel" style="display:none">
+      <div class="dash-header"><h2><i class="ti ti-table" aria-hidden="true" style="color:var(--accent2);margin-right:8px;font-size:20px;vertical-align:-3px"></i>RoPA Generator</h2><p>Generate Records of Processing Activities — mandatory under GDPR Article 30 and recommended for Significant Data Fiduciaries under India's DPDP Act.</p></div>
+      <div class="d-row">
+        <div class="d-field"><label>Organisation name</label><input id="ropa-org" placeholder="e.g. TechStart Solutions Pvt Ltd"/></div>
+        <div class="d-field"><label>DPO / Contact name</label><input id="ropa-dpo" placeholder="e.g. Ananya Gupta"/></div>
+      </div>
+      <div class="d-row">
+        <div class="d-field"><label>Industry</label>
+          <select id="ropa-industry"><option>Technology/SaaS</option><option>E-commerce</option><option>Healthcare</option><option>Fintech</option><option>EdTech</option><option>Manufacturing</option><option>HR/Recruitment</option></select>
+        </div>
+        <div class="d-field"><label>Processing activities (select multiple)</label>
+          <select id="ropa-activities" multiple style="height:90px;padding:4px;background:var(--surface);border:1px solid var(--border2);border-radius:8px;color:var(--text2);font-family:var(--font);font-size:13px">
+            <option selected>Customer management</option><option>Employee HR</option><option>Marketing</option><option>Analytics</option><option>Payment processing</option><option>KYC/Onboarding</option><option>Customer support</option>
+          </select>
+        </div>
+      </div>
+      <button class="d-btn" id="ropa-btn" onclick="generateRopa()"><i class="ti ti-table" aria-hidden="true"></i>Generate RoPA Document</button>
+      <div id="ropa-result"></div>
+    </div>
+
+    <!-- DSAR MANAGER -->
+    <div id="tool-dsar" class="tool-panel" style="display:none">
+      <div class="dash-header"><h2><i class="ti ti-inbox" aria-hidden="true" style="color:var(--accent2);margin-right:8px;font-size:20px;vertical-align:-3px"></i>DSAR Manager</h2><p>Log, track, and manage Data Subject Access Requests with AI-generated action plans and deadline tracking.</p></div>
+      <div class="sub-tabs">
+        <button class="sub-tab active" onclick="switchDsar('new')">New request</button>
+        <button class="sub-tab" onclick="switchDsar('tracker')">Request tracker</button>
+      </div>
+      <div id="dsar-new">
+        <div class="d-row">
+          <div class="d-field"><label>Requester name</label><input id="dsar-name" placeholder="e.g. Priya Sharma"/></div>
+          <div class="d-field"><label>Requester email</label><input id="dsar-email" placeholder="e.g. priya@email.com"/></div>
+        </div>
+        <div class="d-row">
+          <div class="d-field"><label>Request type</label>
+            <select id="dsar-type"><option value="Access">Access — right to know</option><option value="Erasure">Erasure — right to be forgotten</option><option value="Correction">Correction — rectify data</option><option value="Portability">Portability — export data</option><option value="Objection">Objection — object to processing</option><option value="Nomination">Nomination (DPDP India)</option></select>
+          </div>
+          <div class="d-field"><label>Priority</label>
+            <select id="dsar-priority"><option>Normal (30 days)</option><option>Urgent (15 days)</option><option>High (7 days)</option></select>
+          </div>
+        </div>
+        <div class="d-field"><label>Additional details</label><textarea id="dsar-details" style="min-height:70px" placeholder="Any specific details about the request..."></textarea></div>
+        <button class="d-btn" id="dsar-btn" onclick="submitDsar()"><i class="ti ti-plus" aria-hidden="true"></i>Submit & Log Request</button>
+        <div id="dsar-result"></div>
+      </div>
+      <div id="dsar-tracker" style="display:none"><div id="dsar-tracker-content"></div></div>
+    </div>
+
+    <!-- DSAR RESPONSE -->
+    <div id="tool-respond" class="tool-panel" style="display:none">
+      <div class="dash-header"><h2><i class="ti ti-mail" aria-hidden="true" style="color:var(--accent2);margin-right:8px;font-size:20px;vertical-align:-3px"></i>DSAR Response Generator</h2><p>Generate legally compliant response letters for any type of Data Subject Access Request in seconds.</p></div>
+      <div class="d-row">
+        <div class="d-field"><label>Requester name</label><input id="resp-name" placeholder="e.g. Amit Patel"/></div>
+        <div class="d-field"><label>Your company name</label><input id="resp-company" placeholder="e.g. DataSafe Technologies"/></div>
+      </div>
+      <div class="d-row">
+        <div class="d-field"><label>Request type</label>
+          <select id="resp-type"><option>Access Request</option><option>Erasure Request</option><option>Data Correction</option><option>Data Portability</option><option>Objection to Processing</option></select>
+        </div>
+        <div class="d-field"><label>Decision</label>
+          <select id="resp-decision"><option>Approved — fully complied</option><option>Partially approved</option><option>Denied — legitimate grounds</option><option>Denied — cannot verify identity</option><option>Extended — need more time</option></select>
+        </div>
+      </div>
+      <div class="d-row">
+        <div class="d-field"><label>Applicable law</label><select id="resp-law"><option>India DPDP Act 2023</option><option>GDPR</option><option>CCPA</option></select></div>
+        <div class="d-field"><label>Tone</label><select id="resp-tone"><option>Formal</option><option>Friendly but professional</option><option>Firm but polite</option></select></div>
+      </div>
+      <div class="d-field"><label>Additional context</label><textarea id="resp-context" style="min-height:70px" placeholder="Reason for denial, data found, next steps..."></textarea></div>
+      <button class="d-btn" id="respond-btn" onclick="generateResponse()"><i class="ti ti-mail" aria-hidden="true"></i>Generate Response Letter</button>
+      <div id="respond-result"></div>
+    </div>
+
+    <!-- COMPLIANCE CHECK -->
+    <div id="tool-compliance" class="tool-panel" style="display:none">
+      <div class="dash-header"><h2><i class="ti ti-clipboard-check" aria-hidden="true" style="color:var(--accent2);margin-right:8px;font-size:20px;vertical-align:-3px"></i>Compliance Check</h2><p>Score your existing privacy policy or terms of service against major privacy regulations and get a detailed gap analysis.</p></div>
+      <textarea id="compliance-input" placeholder="Paste your existing privacy policy or terms of service here..."></textarea>
+      <div class="d-field" style="margin-top:10px"><label>Check against</label>
+        <select id="compliance-law"><option>India DPDP Act 2023</option><option>GDPR (EU)</option><option>CCPA (California)</option><option>All major privacy laws</option></select>
+      </div>
+      <button class="d-btn" id="compliance-btn" onclick="checkCompliance()"><i class="ti ti-certificate" aria-hidden="true"></i>Check Compliance</button>
+      <div id="compliance-result"></div>
+    </div>
+
+    <!-- POLICY -->
+    <div id="tool-policy" class="tool-panel" style="display:none">
+      <div class="dash-header"><h2><i class="ti ti-file-text" aria-hidden="true" style="color:var(--accent2);margin-right:8px;font-size:20px;vertical-align:-3px"></i>Privacy Policy Generator</h2><p>Generate tailored, jurisdiction-specific privacy policies ready to publish on your website or app.</p></div>
+      <div class="d-row">
+        <div class="d-field"><label>Business name</label><input id="biz-name" placeholder="e.g. QuickShop India"/></div>
+        <div class="d-field"><label>Business type</label>
+          <select id="biz-type"><option>E-commerce</option><option>SaaS / App</option><option>Blog / Content</option><option>Healthcare</option><option>Fintech</option><option>EdTech</option><option>HR Tech</option></select>
+        </div>
+      </div>
+      <div class="d-row">
+        <div class="d-field"><label>Data collected</label><input id="data-collected" placeholder="e.g. name, email, Aadhaar, phone, GPS"/></div>
+        <div class="d-field"><label>Jurisdiction</label>
+          <select id="jurisdiction"><option>India DPDP Act 2023</option><option>Global GDPR + India</option><option>CCPA California</option></select>
+        </div>
+      </div>
+      <button class="d-btn" id="policy-btn" onclick="generatePolicy()"><i class="ti ti-sparkles" aria-hidden="true"></i>Generate Privacy Policy</button>
+      <div id="policy-result"></div>
+    </div>
+
+    <!-- AUDIT -->
+    <div id="tool-audit" class="tool-panel" style="display:none">
+      <div class="dash-header"><h2><i class="ti ti-report-analytics" aria-hidden="true" style="color:var(--accent2);margin-right:8px;font-size:20px;vertical-align:-3px"></i>Privacy Audit Report</h2><p>Get a scored compliance audit with critical gaps, quick wins, and a prioritised remediation roadmap.</p></div>
+      <div class="d-row">
+        <div class="d-field"><label>Company</label><input id="audit-company" placeholder="e.g. TechStart Pvt Ltd"/></div>
+        <div class="d-field"><label>Industry</label>
+          <select id="audit-industry"><option>Technology/SaaS</option><option>E-commerce</option><option>Healthcare</option><option>Fintech</option><option>EdTech</option><option>HR/Recruitment</option></select>
+        </div>
+      </div>
+      <div class="d-row">
+        <div class="d-field"><label>Company size</label>
+          <select id="audit-size"><option>1-10 (startup)</option><option>11-50 (small)</option><option>51-200 (medium)</option><option>200+ (large)</option></select>
+        </div>
+        <div class="d-field"><label>Audit framework</label>
+          <select id="audit-law"><option>India DPDP Act 2023</option><option>GDPR</option><option>ISO 27001 + DPDP</option><option>All frameworks</option></select>
+        </div>
+      </div>
+      <div class="d-field"><label>Current privacy practices</label>
+        <textarea id="audit-practices" style="min-height:80px" placeholder="Describe any existing privacy measures, policies, or procedures you have in place..."></textarea>
+      </div>
+      <button class="d-btn" id="audit-btn" onclick="generateAudit()"><i class="ti ti-report-analytics" aria-hidden="true"></i>Generate Audit Report</button>
+      <div id="audit-result"></div>
+    </div>
+  </div><!-- /dash-main -->
+</div><!-- /dash-layout -->
+</div><!-- /dashboard -->
+
+<script>
+const dsarRequests=[];
+function showDashboard(){document.getElementById('landing').style.display='none';document.getElementById('dashboard').style.display='block';window.scrollTo(0,0);}
+function showLanding(){document.getElementById('dashboard').style.display='none';document.getElementById('landing').style.display='block';window.scrollTo(0,0);}
+function showTool(name,el){
+  document.querySelectorAll('.tool-panel').forEach(p=>p.style.display='none');
+  document.getElementById('tool-'+name).style.display='block';
+  document.querySelectorAll('.dash-nav-item').forEach(n=>n.classList.remove('active'));
+  if(el)el.classList.add('active');
+}
+function switchDsar(n){
+  document.querySelectorAll('.sub-tab').forEach((t,i)=>t.classList.toggle('active',['new','tracker'][i]===n));
+  document.getElementById('dsar-new').style.display=n==='new'?'block':'none';
+  document.getElementById('dsar-tracker').style.display=n==='tracker'?'block':'none';
+  if(n==='tracker')renderTracker();
+}
+function setLoad(b,r){document.getElementById(b).disabled=true;document.getElementById(r).innerHTML='<div class="d-loading"><div class="d-spinner"></div>AI is analyzing your data...</div>';}
+function enableBtn(id){document.getElementById(id).disabled=false;}
+async function claude(prompt){
+  const res=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:1000,messages:[{role:"user",content:prompt}]})});
+  const d=await res.json();return d.content.map(i=>i.text||'').join('\n');
+}
+function parseJ(raw){return JSON.parse(raw.replace(/```json|```/g,'').trim());}
+function errCard(id){document.getElementById(id).innerHTML='<div class="result-card"><p style="font-size:13px;color:#F87171">Something went wrong. Please try again.</p></div>';}
+
+async function runScan(){
+  const text=document.getElementById('scan-input').value.trim();if(!text){alert('Please enter text.');return;}
+  setLoad('scan-btn','scan-result');
+  try{
+    const r=parseJ(await claude(`Analyze for PII including India-specific types (Aadhaar, PAN, voter ID, passport, UPI, bank account). JSON only: {"riskLevel":"High|Medium|Low","piiFound":["types"],"count":0,"findings":[{"severity":"high|medium|low","type":"PII type","description":"desc"}],"recommendation":"2-3 sentences"}\nText:\n${text}`));
+    const rc=r.riskLevel==='High'?'rb-red':r.riskLevel==='Medium'?'rb-amber':'rb-green';
+    const findings=(r.findings||[]).map(f=>`<div class="r-finding"><div class="r-dot rd-${f.severity==='high'?'red':f.severity==='medium'?'amber':'green'}"></div><div><strong style="color:var(--text)">${f.type}</strong> — ${f.description}</div></div>`).join('');
+    const chips=(r.piiFound||[]).map(p=>`<span class="d-chip">${p}</span>`).join('');
+    document.getElementById('scan-result').innerHTML=`<div class="result-card"><div class="r-header"><i class="ti ti-shield" aria-hidden="true" style="font-size:16px;color:var(--accent2)"></i><span class="r-title">Scan Results</span><span class="r-badge ${rc}">${r.riskLevel} Risk</span></div>
+    <div class="r-metrics"><div class="r-metric"><div class="r-metric-val">${r.count||0}</div><div class="r-metric-lbl">PII instances</div></div><div class="r-metric"><div class="r-metric-val">${(r.piiFound||[]).length}</div><div class="r-metric-lbl">Types detected</div></div><div class="r-metric"><div class="r-metric-val">${r.riskLevel}</div><div class="r-metric-lbl">Risk level</div></div></div>
+    ${chips?`<div style="margin-bottom:10px"><div class="slbl">PII types found</div><div class="d-chip-group">${chips}</div></div>`:''}
+    ${findings?`<div style="margin-bottom:10px"><div class="slbl">Findings</div>${findings}</div>`:''}
+    <div><div class="slbl">Recommendation</div><div class="r-content">${r.recommendation}</div></div></div>`;
+  }catch(e){errCard('scan-result');}enableBtn('scan-btn');
+}
+
+async function runDiscovery(){
+  const company=document.getElementById('disc-company').value.trim()||'Our Company';
+  const industry=document.getElementById('disc-industry').value;
+  const systems=document.getElementById('disc-systems').value.trim();
+  const subjects=document.getElementById('disc-subjects').value;
+  const law=document.getElementById('disc-law').value;
+  if(!systems){alert('Please describe your systems.');return;}
+  setLoad('disc-btn','disc-result');
+  try{
+    const r=parseJ(await claude(`Data discovery for "${company}" (${industry}), ${subjects} data subjects, law: ${law}. Systems: ${systems}. JSON only:
+{"totalSystems":5,"totalPiiTypes":["list"],"overallRisk":"High|Medium|Low","systems":[{"name":"System","type":"Database|CRM|Cloud Storage|Messaging|Spreadsheet|Payment|Other","piiTypes":["types"],"sensitivity":"High|Medium|Low","risk":"High|Medium|Low","finding":"1 sentence","recommendation":"1 sentence action"}],"hotspots":["top 3 risk locations"],"complianceGaps":["gaps"],"summary":"2-3 sentences"}`));
+    const rc=r.overallRisk==='High'?'rb-red':r.overallRisk==='Medium'?'rb-amber':'rb-green';
+    const icons={Database:'ti-database',CRM:'ti-users','Cloud Storage':'ti-cloud',Messaging:'ti-message',Spreadsheet:'ti-table',Payment:'ti-credit-card',Other:'ti-server'};
+    const sysCds=(r.systems||[]).map(s=>{
+      const sc=s.sensitivity==='High'?'rb-red':s.sensitivity==='Medium'?'rb-amber':'rb-green';
+      const rp=s.risk==='High'?85:s.risk==='Medium'?50:25;
+      const rc2=s.risk==='High'?'#EF4444':s.risk==='Medium'?'#F59E0B':'#10B981';
+      const tags=(s.piiTypes||[]).map(p=>`<span class="d-chip" style="font-size:11px">${p}</span>`).join('');
+      return `<div class="sys-card"><div class="sys-header"><div class="sys-icon"><i class="ti ${icons[s.type]||'ti-server'}" aria-hidden="true" style="font-size:15px;color:var(--text3)"></i></div><div style="flex:1"><div style="font-size:13px;font-weight:600;color:var(--text)">${s.name}</div><div style="font-size:11.5px;color:var(--text3)">${s.type}</div></div><span class="r-badge ${sc}">${s.sensitivity} sensitivity</span></div>
+      <div class="d-chip-group" style="margin-bottom:6px">${tags}</div>
+      <div style="display:flex;align-items:center;gap:8px"><span style="font-size:11.5px;color:var(--text3);min-width:55px">Risk</span><div style="flex:1"><div class="pb"><div class="pf" style="width:${rp}%;background:${rc2}"></div></div></div><span style="font-size:11.5px;color:${rc2};min-width:40px;text-align:right;font-weight:600">${s.risk}</span></div>
+      <div style="font-size:12px;color:var(--text3);margin-top:7px">${s.finding}</div>
+      <div style="font-size:12px;color:var(--text2);margin-top:4px;padding:6px 9px;background:var(--bg3);border-radius:8px"><i class="ti ti-arrow-right" aria-hidden="true" style="font-size:11px;margin-right:4px;color:var(--accent2)"></i>${s.recommendation}</div></div>`;
+    }).join('');
+    const hotspots=(r.hotspots||[]).map(h=>`<div class="r-finding"><div class="r-dot rd-red"></div><div>${h}</div></div>`).join('');
+    const gaps=(r.complianceGaps||[]).map(g=>`<div class="r-finding"><div class="r-dot rd-amber"></div><div>${g}</div></div>`).join('');
+    document.getElementById('disc-result').innerHTML=`<div class="result-card"><div class="r-header"><i class="ti ti-database-search" aria-hidden="true" style="font-size:16px;color:var(--accent2)"></i><span class="r-title">Discovery Report — ${company}</span><span class="r-badge ${rc}">${r.overallRisk} Risk</span></div>
+    <div class="r-metrics"><div class="r-metric"><div class="r-metric-val">${r.totalSystems||0}</div><div class="r-metric-lbl">Systems scanned</div></div><div class="r-metric"><div class="r-metric-val">${(r.totalPiiTypes||[]).length}</div><div class="r-metric-lbl">PII types found</div></div><div class="r-metric"><div class="r-metric-val">${r.overallRisk}</div><div class="r-metric-lbl">Overall risk</div></div></div>
+    <div style="margin-bottom:12px"><div class="slbl">System breakdown</div>${sysCds}</div>
+    ${hotspots?`<div style="margin-bottom:10px"><div class="slbl">High-risk hotspots</div>${hotspots}</div>`:''}
+    ${gaps?`<div style="margin-bottom:10px"><div class="slbl">Compliance gaps (${law})</div>${gaps}</div>`:''}
+    <div><div class="slbl">Executive summary</div><div class="r-content">${r.summary}</div></div></div>`;
+  }catch(e){errCard('disc-result');}enableBtn('disc-btn');
+}
+
+async function runMapping(){
+  const company=document.getElementById('map-company').value.trim()||'Our Process';
+  const process=document.getElementById('map-process').value;
+  const datatypes=document.getElementById('map-datatypes').value.trim();
+  const vendors=document.getElementById('map-vendors').value.trim();
+  const transfers=document.getElementById('map-transfers').value;
+  setLoad('map-btn','map-result');
+  try{
+    const r=parseJ(await claude(`Data flow map for "${company}" covering "${process}". Data: ${datatypes||'typical'}. Vendors: ${vendors||'common'}. Cross-border: ${transfers}. JSON only:
+{"title":"Flow title","stages":[{"stage":"Collection|Storage|Processing|Sharing|Deletion","label":"label","nodes":["node1"],"dataTypes":["types"],"legalBasis":"basis"}],"dataFlows":[{"from":"Source","to":"Dest","dataTypes":["types"],"purpose":"purpose","transfer":"Internal|Third-party|Cross-border","risk":"Low|Medium|High"}],"privacyRisks":["risk"],"retentionPeriod":"3 years","legalBases":["basis"],"summary":"2-3 sentences"}`));
+    const stageClrs={Collection:'border:1px solid rgba(59,130,246,.3);background:rgba(59,130,246,.08);color:var(--accent2)',Storage:'border:1px solid rgba(16,185,129,.3);background:rgba(16,185,129,.08);color:#34D399',Processing:'border:1px solid rgba(139,92,246,.3);background:rgba(139,92,246,.08);color:#A78BFA',Sharing:'border:1px solid rgba(245,158,11,.3);background:rgba(245,158,11,.08);color:#FCD34D',Deletion:'border:1px solid rgba(239,68,68,.3);background:rgba(239,68,68,.08);color:#F87171'};
+    const stageIcons={Collection:'ti-download',Storage:'ti-database',Processing:'ti-cpu',Sharing:'ti-share',Deletion:'ti-trash'};
+    const stages=(r.stages||[]).map((s,i)=>{
+      const ns=(s.nodes||[]).map(n=>`<div class="map-node" style="${stageClrs[s.stage]||''}">${n}</div>`).join('');
+      const dt=(s.dataTypes||[]).map(d=>`<span class="d-chip" style="font-size:11px">${d}</span>`).join('');
+      return `${i>0?'<div class="map-arrow">↓</div>':''}<div class="map-stage"><div class="map-stage-title"><i class="ti ${stageIcons[s.stage]||'ti-circle'}" aria-hidden="true" style="font-size:11px;margin-right:4px;vertical-align:-1px"></i>${s.label||s.stage}</div><div class="map-nodes">${ns}</div><div class="d-chip-group">${dt}</div>${s.legalBasis?`<div style="font-size:11px;color:var(--text3);margin-top:4px">Legal basis: ${s.legalBasis}</div>`:''}</div>`;
+    }).join('');
+    const tclr={Internal:'rb-green','Third-party':'rb-blue','Cross-border':'rb-red'};
+    const flows=(r.dataFlows||[]).map(f=>`<tr><td>${f.from}</td><td>${f.to}</td><td><div class="d-chip-group">${(f.dataTypes||[]).map(d=>`<span class="d-chip" style="font-size:10.5px">${d}</span>`).join('')}</div></td><td><span class="r-badge ${tclr[f.transfer]||'rb-blue'}">${f.transfer}</span></td><td style="color:${f.risk==='High'?'#F87171':f.risk==='Medium'?'#FCD34D':'#34D399'};font-weight:600">${f.risk}</td></tr>`).join('');
+    const risks=(r.privacyRisks||[]).map(ri=>`<div class="r-finding"><div class="r-dot rd-amber"></div><div>${ri}</div></div>`).join('');
+    document.getElementById('map-result').innerHTML=`<div class="result-card"><div class="r-header"><i class="ti ti-topology-star" aria-hidden="true" style="font-size:16px;color:var(--accent2)"></i><span class="r-title">${r.title||company}</span></div>
+    <div style="margin-bottom:14px"><div class="slbl">Data flow stages</div><div class="map-flow">${stages}</div></div>
+    ${flows?`<div style="margin-bottom:12px"><div class="slbl">Data transfer registry</div><div style="overflow-x:auto"><table class="flow-table"><thead><tr><th>From</th><th>To</th><th>Data types</th><th>Transfer type</th><th>Risk</th></tr></thead><tbody>${flows}</tbody></table></div></div>`:''}
+    ${risks?`<div style="margin-bottom:10px"><div class="slbl">Privacy risks</div>${risks}</div>`:''}
+    <div style="display:flex;gap:10px;margin-bottom:10px"><div style="flex:1;padding:8px 10px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius)"><div class="slbl" style="margin-bottom:2px">Retention</div><div style="font-size:13px;font-weight:600;color:var(--text)">${r.retentionPeriod||'Not specified'}</div></div><div style="flex:1;padding:8px 10px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius)"><div class="slbl" style="margin-bottom:2px">Legal bases</div><div style="font-size:12.5px;color:var(--text2)">${(r.legalBases||[]).join(', ')}</div></div></div>
+    <div><div class="slbl">Summary</div><div class="r-content">${r.summary}</div></div></div>`;
+  }catch(e){errCard('map-result');}enableBtn('map-btn');
+}
+
+async function generateRopa(){
+  const org=document.getElementById('ropa-org').value.trim()||'Our Organisation';
+  const dpo=document.getElementById('ropa-dpo').value.trim()||'DPO';
+  const industry=document.getElementById('ropa-industry').value;
+  const sel=document.getElementById('ropa-activities');
+  const activities=Array.from(sel.selectedOptions).map(o=>o.value);
+  setLoad('ropa-btn','ropa-result');
+  try{
+    const r=parseJ(await claude(`RoPA for "${org}" (${industry}). DPO: ${dpo}. Activities: ${activities.join(', ')}. JSON only:
+{"entries":[{"activity":"name","purpose":"purpose","legalBasis":"basis","dataSubjects":"who","dataCategories":["cats"],"recipients":["who"],"retention":"period","crossBorder":"Yes/No — details","technicalMeasures":["measures"],"riskLevel":"Low|Medium|High"}],"lastReviewed":"${new Date().toLocaleDateString('en-IN')}","nextReview":"in 12 months"}`));
+    const entries=(r.entries||[]).map(e=>{
+      const rc=e.riskLevel==='High'?'rb-red':e.riskLevel==='Medium'?'rb-amber':'rb-green';
+      return `<div class="ropa-entry"><div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><i class="ti ti-file-description" aria-hidden="true" style="font-size:16px;color:var(--text3)"></i><span style="font-size:13.5px;font-weight:600;flex:1;color:var(--text)">${e.activity}</span><span class="r-badge ${rc}">${e.riskLevel} risk</span></div>
+      <div class="ropa-grid">
+        <div class="ropa-key">Purpose</div><div class="ropa-val">${e.purpose}</div>
+        <div class="ropa-key">Legal basis</div><div class="ropa-val">${e.legalBasis}</div>
+        <div class="ropa-key">Data subjects</div><div class="ropa-val">${e.dataSubjects}</div>
+        <div class="ropa-key">Data categories</div><div class="ropa-val">${(e.dataCategories||[]).join(', ')}</div>
+        <div class="ropa-key">Recipients</div><div class="ropa-val">${(e.recipients||[]).join(', ')}</div>
+        <div class="ropa-key">Retention</div><div class="ropa-val">${e.retention}</div>
+        <div class="ropa-key">Cross-border</div><div class="ropa-val">${e.crossBorder}</div>
+        <div class="ropa-key">Security</div><div class="ropa-val">${(e.technicalMeasures||[]).join(', ')}</div>
+      </div></div>`;
+    }).join('');
+    document.getElementById('ropa-result').innerHTML=`<div class="result-card"><div class="r-header"><i class="ti ti-table" aria-hidden="true" style="font-size:16px;color:var(--accent2)"></i><span class="r-title">RoPA — ${org}</span><button class="d-btn d-btn-sm" onclick="navigator.clipboard.writeText(document.getElementById('ropa-text').innerText)"><i class="ti ti-copy" aria-hidden="true" style="font-size:12px"></i>Copy</button></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"><span class="d-chip">DPO: ${dpo}</span><span class="d-chip">Reviewed: ${r.lastReviewed}</span><span class="d-chip">Next: ${r.nextReview}</span></div>
+    <div id="ropa-text">${entries}</div></div>`;
+  }catch(e){errCard('ropa-result');}enableBtn('ropa-btn');
+}
+
+async function submitDsar(){
+  const name=document.getElementById('dsar-name').value.trim();
+  const email=document.getElementById('dsar-email').value.trim();
+  const type=document.getElementById('dsar-type').value;
+  const priority=document.getElementById('dsar-priority').value;
+  const details=document.getElementById('dsar-details').value.trim();
+  if(!name||!email){alert('Please enter name and email.');return;}
+  setLoad('dsar-btn','dsar-result');
+  try{
+    const r=parseJ(await claude(`DSAR action plan for "${type}" from ${name} (${email}). Priority: ${priority}. Details: ${details||'None'}. Law: India DPDP Act 2023. JSON only:
+{"id":"DSAR-${Date.now().toString().slice(-5)}","steps":[{"step":"Action","deadline":"Day X"}],"legalDeadlineDays":30,"riskNotes":"note"}`));
+    const req={id:r.id,name,email,type,priority,date:new Date().toLocaleDateString('en-IN'),deadlineDays:r.legalDeadlineDays||30,steps:r.steps||[],status:'In Progress'};
+    dsarRequests.unshift(req);
+    const steps=req.steps.map(s=>`<div class="d-tl-item"><div class="d-tl-dot"></div><div><div style="font-size:13px;font-weight:600;color:var(--text)">${s.step}</div><div style="font-size:11.5px;color:var(--text3)">${s.deadline}</div></div></div>`).join('');
+    document.getElementById('dsar-result').innerHTML=`<div class="result-card"><div class="r-header"><i class="ti ti-circle-check" aria-hidden="true" style="font-size:16px;color:var(--green)"></i><span class="r-title">Logged — ${req.id}</span><span class="r-badge rb-blue">${type}</span></div>
+    <div class="slbl" style="margin-bottom:6px">Action steps (${req.deadlineDays}-day deadline)</div><div>${steps}</div>
+    ${r.riskNotes?`<div style="margin-top:8px;padding:8px 10px;background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.2);border-radius:var(--radius);font-size:12.5px;color:var(--text2)"><i class="ti ti-alert-triangle" aria-hidden="true" style="color:var(--amber);margin-right:5px;font-size:13px"></i>${r.riskNotes}</div>`:''}</div>`;
+  }catch(e){errCard('dsar-result');}enableBtn('dsar-btn');
+}
+
+function renderTracker(){
+  if(!dsarRequests.length){document.getElementById('dsar-tracker-content').innerHTML='<div class="d-empty"><i class="ti ti-inbox" aria-hidden="true" style="font-size:28px;display:block;margin-bottom:8px;opacity:.3"></i>No DSAR requests logged yet.<br>Submit a request from "New request" tab.</div>';return;}
+  const sm={Completed:'rb-green','In Progress':'rb-blue',Overdue:'rb-red'};
+  const items=dsarRequests.map(r=>`<div class="dsar-item"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span style="font-size:13px;font-weight:600;color:var(--text);flex:1">${r.name}</span><span class="r-badge ${sm[r.status]||'rb-blue'}">${r.status}</span></div><div class="dsar-meta">${r.id} · ${r.type} · ${r.date} · ${r.deadlineDays}-day deadline</div></div>`).join('');
+  const t=dsarRequests.length,ip=dsarRequests.filter(r=>r.status==='In Progress').length,c=dsarRequests.filter(r=>r.status==='Completed').length;
+  document.getElementById('dsar-tracker-content').innerHTML=`<div class="r-metrics"><div class="r-metric"><div class="r-metric-val">${t}</div><div class="r-metric-lbl">Total</div></div><div class="r-metric"><div class="r-metric-val">${ip}</div><div class="r-metric-lbl">In progress</div></div><div class="r-metric"><div class="r-metric-val">${c}</div><div class="r-metric-lbl">Completed</div></div></div>${items}`;
+}
+
+async function generateResponse(){
+  const name=document.getElementById('resp-name').value.trim()||'the requester';
+  const company=document.getElementById('resp-company').value.trim()||'Our Company';
+  const type=document.getElementById('resp-type').value;
+  const decision=document.getElementById('resp-decision').value;
+  const law=document.getElementById('resp-law').value;
+  const tone=document.getElementById('resp-tone').value;
+  const context=document.getElementById('resp-context').value.trim();
+  setLoad('respond-btn','respond-result');
+  try{
+    const result=await claude(`Write a ${tone} DSAR response letter from "${company}" to "${name}" for a "${type}". Decision: "${decision}". Law: ${law}. ${context?'Context: '+context:''} Include reference number, legal basis, actions taken, rights, contact. ~300 words. Professional letter format.`);
+    document.getElementById('respond-result').innerHTML=`<div class="result-card"><div class="r-header"><i class="ti ti-mail" aria-hidden="true" style="font-size:16px;color:var(--accent2)"></i><span class="r-title">DSAR Response Letter</span><button class="d-btn d-btn-sm" onclick="navigator.clipboard.writeText(document.getElementById('rl').innerText)"><i class="ti ti-copy" aria-hidden="true" style="font-size:12px"></i>Copy</button></div><div class="r-content" id="rl">${result.replace(/\n/g,'<br>')}</div></div>`;
+  }catch(e){errCard('respond-result');}enableBtn('respond-btn');
+}
+
+async function checkCompliance(){
+  const text=document.getElementById('compliance-input').value.trim();
+  const law=document.getElementById('compliance-law').value;
+  if(!text){alert('Please paste your policy text.');return;}
+  setLoad('compliance-btn','compliance-result');
+  try{
+    const r=parseJ(await claude(`Analyze this privacy policy against ${law}. JSON only: {"score":75,"overallStatus":"Compliant|Partially Compliant|Non-Compliant","passed":["list"],"failed":["list"],"improvements":["list"],"summary":"2-3 sentences"}\nPolicy:\n${text}`));
+    const clr=r.score>=75?'#10B981':r.score>=50?'#F59E0B':'#EF4444';
+    const passed=(r.passed||[]).map(p=>`<div class="r-finding"><div class="r-dot rd-green"></div><div>${p}</div></div>`).join('');
+    const failed=(r.failed||[]).map(f=>`<div class="r-finding"><div class="r-dot rd-red"></div><div>${f}</div></div>`).join('');
+    const imps=(r.improvements||[]).map((m,i)=>`<div style="font-size:13px;padding:5px 0;border-bottom:1px solid var(--border);color:var(--text2)">${i+1}. ${m}</div>`).join('');
+    document.getElementById('compliance-result').innerHTML=`<div class="result-card"><div class="r-header"><i class="ti ti-certificate" aria-hidden="true" style="font-size:16px;color:var(--accent2)"></i><span class="r-title">Compliance Report — ${law}</span></div>
+    <div style="display:flex;align-items:center;gap:14px;padding:12px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:12px"><div style="font-size:36px;font-weight:700;color:${clr}">${r.score}<span style="font-size:15px;font-weight:400">%</span></div><div><div style="font-size:14px;font-weight:600;color:var(--text)">${r.overallStatus}</div><div style="font-size:12px;color:var(--text3)">Compliance score</div></div></div>
+    ${passed?`<div style="margin-bottom:10px"><div class="slbl">Requirements met</div>${passed}</div>`:''}
+    ${failed?`<div style="margin-bottom:10px"><div class="slbl">Missing requirements</div>${failed}</div>`:''}
+    ${imps?`<div style="margin-bottom:10px"><div class="slbl">Improvements needed</div>${imps}</div>`:''}
+    <div><div class="slbl">Summary</div><div class="r-content">${r.summary}</div></div></div>`;
+  }catch(e){errCard('compliance-result');}enableBtn('compliance-btn');
+}
+
+async function generatePolicy(){
+  const name=document.getElementById('biz-name').value.trim()||'My Business';
+  const type=document.getElementById('biz-type').value;
+  const data=document.getElementById('data-collected').value.trim()||'name, email, phone';
+  const law=document.getElementById('jurisdiction').value;
+  setLoad('policy-btn','policy-result');
+  try{
+    const result=await claude(`Write a professional privacy policy for a ${type} business named "${name}" under ${law}. Data collected: ${data}. Include: collection, purpose, storage, sharing, user rights, DSAR process, grievance officer (India), contact. Legally sound, readable, ~450 words, clear sections.`);
+    document.getElementById('policy-result').innerHTML=`<div class="result-card"><div class="r-header"><i class="ti ti-file-text" aria-hidden="true" style="font-size:16px;color:var(--accent2)"></i><span class="r-title">Privacy Policy — ${name}</span><button class="d-btn d-btn-sm" onclick="navigator.clipboard.writeText(document.getElementById('pt').innerText)"><i class="ti ti-copy" aria-hidden="true" style="font-size:12px"></i>Copy</button></div><div class="r-content" id="pt">${result.replace(/\n/g,'<br>')}</div></div>`;
+  }catch(e){errCard('policy-result');}enableBtn('policy-btn');
+}
+
+async function generateAudit(){
+  const company=document.getElementById('audit-company').value.trim()||'My Company';
+  const industry=document.getElementById('audit-industry').value;
+  const size=document.getElementById('audit-size').value;
+  const law=document.getElementById('audit-law').value;
+  const practices=document.getElementById('audit-practices').value.trim();
+  setLoad('audit-btn','audit-result');
+  try{
+    const r=parseJ(await claude(`Privacy audit for "${company}", ${size} ${industry} company, framework: ${law}. Practices: ${practices||'none'}. JSON only:
+{"overallScore":70,"riskLevel":"High|Medium|Low","categories":[{"name":"Category","score":80,"findings":"brief"}],"criticalGaps":["gap"],"quickWins":["win"],"roadmap":[{"phase":"Phase","timeline":"Month 1-2","actions":["action"]}],"executiveSummary":"3-4 sentences"}`));
+    const clr=r.overallScore>=75?'#10B981':r.overallScore>=50?'#F59E0B':'#EF4444';
+    const rc=r.riskLevel==='High'?'rb-red':r.riskLevel==='Medium'?'rb-amber':'rb-green';
+    const cats=(r.categories||[]).map(c=>{const pb=c.score>=75?'#10B981':c.score>=50?'#F59E0B':'#EF4444';return `<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;margin-bottom:3px"><span style="font-size:13px;font-weight:500;color:var(--text)">${c.name}</span><span style="font-size:13px;color:${pb};font-weight:600">${c.score}%</span></div><div class="pb"><div class="pf" style="width:${c.score}%;background:${pb}"></div></div><div style="font-size:12px;color:var(--text3);margin-top:3px">${c.findings}</div></div>`;}).join('');
+    const gaps=(r.criticalGaps||[]).map(g=>`<div class="r-finding"><div class="r-dot rd-red"></div><div>${g}</div></div>`).join('');
+    const wins=(r.quickWins||[]).map(w=>`<div class="r-finding"><div class="r-dot rd-green"></div><div>${w}</div></div>`).join('');
+    const road=(r.roadmap||[]).map(p=>`<div class="road-phase"><div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px">${p.phase} <span style="font-weight:400;color:var(--text3);font-size:12px">· ${p.timeline}</span></div>${(p.actions||[]).map(a=>`<div style="font-size:12px;color:var(--text3);padding:2px 0"><i class="ti ti-arrow-right" aria-hidden="true" style="font-size:11px;margin-right:4px;color:var(--accent2)"></i>${a}</div>`).join('')}</div>`).join('');
+    document.getElementById('audit-result').innerHTML=`<div class="result-card"><div class="r-header"><i class="ti ti-report-analytics" aria-hidden="true" style="font-size:16px;color:var(--accent2)"></i><span class="r-title">Audit — ${company}</span><span class="r-badge ${rc}">${r.riskLevel} Risk</span></div>
+    <div style="display:flex;align-items:center;gap:14px;padding:12px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:12px"><div style="font-size:36px;font-weight:700;color:${clr}">${r.overallScore}<span style="font-size:15px;font-weight:400">%</span></div><div><div style="font-size:14px;font-weight:600;color:var(--text)">Compliance Score</div><div style="font-size:12px;color:var(--text3)">${law}</div></div></div>
+    <div style="margin-bottom:12px"><div class="slbl">Category scores</div>${cats}</div>
+    ${gaps?`<div style="margin-bottom:10px"><div class="slbl">Critical gaps</div>${gaps}</div>`:''}
+    ${wins?`<div style="margin-bottom:10px"><div class="slbl">Quick wins</div>${wins}</div>`:''}
+    ${road?`<div style="margin-bottom:10px"><div class="slbl">Remediation roadmap</div>${road}</div>`:''}
+    <div><div class="slbl">Executive summary</div><div class="r-content">${r.executiveSummary}</div></div></div>`;
+  }catch(e){errCard('audit-result');}enableBtn('audit-btn');
+}
+</script>
+</body>
+</html>
