@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "wouter";
 import { useClerk, useUser } from "@clerk/react";
+import DsarWorkflow from "@/components/DsarWorkflow";
 import { useQueryClient } from "@tanstack/react-query";
 import { useListHistory, useSaveHistory, useDeleteHistory, getListHistoryQueryKey } from "@workspace/api-client-react";
 import { 
@@ -34,7 +35,7 @@ export default function Dashboard() {
     { id: "discovery", icon: Database, title: "Data Discovery", badge: "NEW", group: "Privacy Tools" },
     { id: "mapping", icon: GitBranch, title: "Data Mapping", badge: "NEW", group: "Privacy Tools" },
     { id: "ropa", icon: FileText, title: "RoPA Generator", group: "Privacy Tools" },
-    { id: "dsar-mgr", icon: LayoutList, title: "DSAR Manager", group: "DSAR" },
+    { id: "dsar-wf", icon: LayoutList, title: "DSAR Workflow", group: "DSAR" },
     { id: "dsar-res", icon: CheckCircle, title: "DSAR Response", group: "DSAR" },
     { id: "comp-chk", icon: CheckCircle2, title: "Compliance Check", group: "Compliance" },
     { id: "pol-gen", icon: ShieldCheck, title: "Policy Generator", group: "Compliance" },
@@ -116,7 +117,7 @@ export default function Dashboard() {
             {activeTool === "discovery" && <DataDiscoveryTool />}
             {activeTool === "mapping" && <DataMappingTool />}
             {activeTool === "ropa" && <RopaGeneratorTool />}
-            {activeTool === "dsar-mgr" && <DsarManagerTool />}
+            {activeTool === "dsar-wf" && <DsarWorkflow />}
             {activeTool === "dsar-res" && <DsarResponseTool />}
             {activeTool === "comp-chk" && <ComplianceCheckTool />}
             {activeTool === "pol-gen" && <PolicyGeneratorTool />}
@@ -1136,7 +1137,7 @@ const TOOL_LABELS: Record<string, string> = {
   discovery: "Data Discovery",
   mapping: "Data Mapping",
   ropa: "RoPA Generator",
-  "dsar-mgr": "DSAR Manager",
+  "dsar-wf": "DSAR Workflow",
   "dsar-res": "DSAR Response",
   "comp-chk": "Compliance Check",
   "pol-gen": "Policy Generator",
