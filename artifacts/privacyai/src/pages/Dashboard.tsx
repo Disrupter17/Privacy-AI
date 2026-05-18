@@ -1,9 +1,11 @@
 import React, { useState } from "react";
 import { Link } from "wouter";
+import { useClerk, useUser } from "@clerk/react";
 import { 
   Shield, ArrowLeft, Scan, Database, GitBranch, FileText, 
   LayoutList, CheckCircle, ShieldCheck, FileCheck, CheckCircle2, 
-  Loader2, AlertTriangle, AlertCircle, MapPin, Search, ChevronRight, Copy
+  Loader2, AlertTriangle, AlertCircle, MapPin, Search, ChevronRight, Copy,
+  LogOut
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -14,6 +16,16 @@ import { Badge } from "@/components/ui/badge";
 
 export default function Dashboard() {
   const [activeTool, setActiveTool] = useState("pii");
+  const { signOut } = useClerk();
+  const { user } = useUser();
+  const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
+
+  const initials = user
+    ? (user.firstName?.[0] ?? user.emailAddresses?.[0]?.emailAddress?.[0] ?? "U").toUpperCase()
+    : "U";
+  const displayName = user?.firstName
+    ? user.firstName
+    : user?.emailAddresses?.[0]?.emailAddress?.split("@")[0] ?? "User";
 
   const tools = [
     { id: "pii", icon: Scan, title: "PII Scanner", group: "Privacy Tools" },
@@ -37,15 +49,29 @@ export default function Dashboard() {
           </div>
           <span className="font-bold tracking-tight">PrivacyAI</span>
         </div>
-        <div className="flex items-center gap-4">
-          <Badge variant="outline" className="border-[#3B82F6] text-[#3B82F6] bg-[#3B82F6]/10 hidden sm:inline-flex">Free Trial</Badge>
-          <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#60A5FA] to-[#8B5CF6]"></div>
+        <div className="flex items-center gap-3">
+          <div className="hidden sm:flex flex-col items-end">
+            <span className="text-xs font-medium text-[#F0F4FF]">{displayName}</span>
+            <span className="text-[10px] text-[#5A7090]">Free Trial</span>
+          </div>
+          <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#60A5FA] to-[#8B5CF6] flex items-center justify-center text-white text-xs font-bold select-none">
+            {initials}
+          </div>
           <div className="h-4 w-px bg-[#243044] hidden sm:block"></div>
           <Link href="/">
             <Button variant="ghost" size="sm" className="text-[#8FA3BF] hover:text-white hover:bg-[#1A2235] hidden sm:flex">
-              <ArrowLeft className="w-4 h-4 mr-2" /> Back to site
+              <ArrowLeft className="w-4 h-4 mr-2" /> Site
             </Button>
           </Link>
+          <Button
+            variant="ghost"
+            size="sm"
+            data-testid="button-sign-out"
+            className="text-[#8FA3BF] hover:text-white hover:bg-[#1A2235]"
+            onClick={() => signOut({ redirectUrl: basePath || "/" })}
+          >
+            <LogOut className="w-4 h-4" />
+          </Button>
         </div>
       </header>
 

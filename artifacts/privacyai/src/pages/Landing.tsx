@@ -28,10 +28,10 @@ export default function Landing() {
             <a href="#testimonials" className="hover:text-white transition-colors">Reviews</a>
           </div>
           <div className="flex items-center gap-4">
-            <Link href="/dashboard" className="text-sm font-medium text-[#8FA3BF] hover:text-white transition-colors hidden sm:block">
+            <Link href="/sign-in" className="text-sm font-medium text-[#8FA3BF] hover:text-white transition-colors hidden sm:block">
               Sign in
             </Link>
-            <Link href="/dashboard">
+            <Link href="/sign-up">
               <Button className="bg-[#3B82F6] hover:bg-[#2563EB] text-white">
                 Start free trial
               </Button>
